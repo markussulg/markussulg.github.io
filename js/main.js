@@ -34,6 +34,32 @@
     return `<div class="media"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg><span>Screenshot or clip coming soon</span></div></div>`;
   }
 
+  // Simple line icons for card covers (24x24 grid).
+  const ICONS = {
+    vr: '<rect x="2.5" y="7" width="19" height="10" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M10 12h4"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    hammer: '<path d="M14 6l4 4M5 19l9-9M12 4l6 6 2-2-6-6z"/>',
+    critter: '<ellipse cx="12" cy="13" rx="7" ry="5.5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M8 18.5l-1 2M16 18.5l1 2M9 7.5L7.5 4.5M15 7.5l1.5-3"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    tree: '<path d="M12 2l5 7h-3l4 6h-4l3 4H7l3-4H6l4-6H7z"/><path d="M12 19v3"/>',
+    sparkle: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+    chart: '<path d="M4 20V4M4 20h16"/><path d="M7 16l4-5 3 3 5-7"/>',
+    controller: '<path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="12" r=".8"/><circle cx="18" cy="13.5" r=".8"/>',
+    pen: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+  };
+  const icon = (name, size) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.sparkle}</svg>`;
+
+  // The picture at the top of a card: its image if it has one, otherwise a coloured cover with its icon.
+  function cover(p) {
+    if (p.media && p.media.type === "image")
+      return `<span class="cover cover-img"><img src="${esc(p.media.src)}" alt="" loading="lazy"></span>`;
+    const c = p.cover || { color: "sky", icon: "sparkle" };
+    return `<span class="cover" data-c="${esc(c.color)}"><span class="cover-big">${icon(c.icon, 72)}</span><span class="cover-small a">${icon(c.icon, 22)}</span><span class="cover-small b">${icon(c.icon, 16)}</span></span>`;
+  }
+
   function facts(p) {
     const rows = [
       ["Problem", p.problem],
@@ -89,25 +115,27 @@
   function renderProfile() {
     $("brand").textContent = PROFILE.name;
     $("footName").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
-    $("role").textContent = `${PROFILE.role} · ${PROFILE.location}`;
-    $("intro").textContent = PROFILE.intro;
+    $("hello").textContent = PROFILE.hello;
+    $("headline").textContent = PROFILE.headline;
+    $("sub").textContent = PROFILE.sub;
+    $("photo").src = PROFILE.photo;
     $("cvNav").href = PROFILE.cv;
 
     const links = [
       PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
       PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
       PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
-      PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">CV (PDF)</a>`,
+      PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">CV</a>`,
     ].filter(Boolean);
     $("introLinks").innerHTML = links.join("");
 
     $("aboutText").innerHTML = ABOUT.map((p) => `<p>${esc(p)}</p>`).join("");
+    $("offClock").innerHTML = (PROFILE.offClock || []).map((t) => `<li>${esc(t)}</li>`).join("");
     const contact = [
       ["Email", PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`],
       ["LinkedIn", PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">markussulg</a>`],
       ["GitHub", PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">markussulg</a>`],
       ["CV", PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">Download PDF</a>`],
-      ["Based in", esc(PROFILE.location)],
     ].filter(([, v]) => v);
     $("contact").innerHTML = contact.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join("");
   }
@@ -153,6 +181,7 @@
     const side = hasDemo || p.media;
     return `<article class="card" id="${esc(p.id)}" data-s="${esc(p.status)}">
       <button class="card-toggle" aria-expanded="false" aria-controls="d-${esc(p.id)}">
+        ${cover(p)}
         <span class="card-top"><span class="meta">${status(p.status)}${p.year ? `<span>${esc(p.year)}</span>` : ""}${hasDemo ? '<span class="badge-demo">Live demo</span>' : ""}${p.games ? '<span class="badge-demo">Playable</span>' : ""}</span>${PLUS}</span>
         <h3>${esc(p.title)}</h3>
         <p class="one">${esc(p.oneLiner)}</p>

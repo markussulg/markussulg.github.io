@@ -8,8 +8,14 @@ const PROFILE = {
   name: "Markus Sulg",
   role: "Applied AI engineer",
   location: "Tartu, Estonia",
-  intro:
-    "I build working software that solves real, messy problems, use AI assistants to build it fast, and can explain it to people.",
+  photo: "assets/markus.webp",
+  hello: "Hi, I'm Markus 👋",
+  headline: "I build things that work better than the default.",
+  sub:
+    "Applied AI engineer in Tartu. I spent three years building creatures and construction systems for a VR game on Steam. Now I build software with AI assistants, and my own projects. As a kid I wanted to be an inventor. I'm working on it.",
+  // Draggable labels around the photo. Keep them short.
+  stickers: ["VR systems", "Python", "Game AI", "AI assistants", "Folk dancer", "Game jams"],
+  offClock: ["Estonian folk dance", "Floorball", "Competitive esports", "Gaming analysis", "Side inventions"],
   email: "markus7sulg@gmail.com",
   github: "https://github.com/markussulg",
   linkedin: "https://www.linkedin.com/in/markussulg/",
@@ -29,6 +35,9 @@ const GROUPS = [
 //   group:      one of the GROUPS ids above
 //   status:     "shipped" | "active" | "planned"
 //   featured:   true on ONE project puts it in the big spotlight at the top.
+//   cover:      { color, icon } picture on the card when there's no image yet.
+//               colors: peach, mint, sky, lilac, butter, rose
+//               icons:  vr, shield, hammer, critter, bolt, tree, sparkle, chart, controller, pen, timer, chat
 //   media:      { type: "image", src: "assets/...", alt, credit, scroll: true }
 //               { type: "video", src: "assets/clip.mp4", poster: "assets/..." }
 //               { type: "youtube", id: "VIDEO_ID", start: 61, credit: "..." }
@@ -42,6 +51,7 @@ const PROJECTS = [
   // ---------------- Professional ----------------
   {
     id: "bootstrap-island",
+    cover: { color: "sky", icon: "vr" },
     group: "pro",
     featured: true,
     title: "Bootstrap Island",
@@ -69,6 +79,7 @@ const PROJECTS = [
   {
     // Kept general on purpose until Maru VR confirms what can be shared.
     id: "vr-training",
+    cover: { color: "rose", icon: "shield" },
     group: "pro",
     title: "VR training simulator for emergency services",
     status: "shipped",
@@ -80,6 +91,7 @@ const PROJECTS = [
   },
   {
     id: "vr-construction",
+    cover: { color: "peach", icon: "hammer" },
     group: "pro",
     title: "Modular VR construction system",
     status: "shipped",
@@ -94,6 +106,7 @@ const PROJECTS = [
   },
   {
     id: "creature-ai",
+    cover: { color: "mint", icon: "critter" },
     group: "pro",
     title: "Creature and humanoid AI",
     status: "shipped",
@@ -110,6 +123,7 @@ const PROJECTS = [
   },
   {
     id: "blastronaut",
+    cover: { color: "lilac", icon: "bolt" },
     group: "pro",
     title: "Blastronaut",
     status: "shipped",
@@ -127,6 +141,7 @@ const PROJECTS = [
   // ---------------- Data and machine learning ----------------
   {
     id: "forest-types",
+    cover: { color: "mint", icon: "tree" },
     group: "data",
     title: "Estonian forest types: monitoring and prediction",
     status: "shipped",
@@ -140,6 +155,7 @@ const PROJECTS = [
   },
   {
     id: "data-story",
+    cover: { color: "butter", icon: "sparkle" },
     group: "data",
     title: "Interactive data story",
     status: "planned",
@@ -151,6 +167,7 @@ const PROJECTS = [
   },
   {
     id: "art-index",
+    cover: { color: "sky", icon: "chart" },
     group: "data",
     title: "Art Index dashboards",
     status: "shipped",
@@ -173,6 +190,7 @@ const PROJECTS = [
   // ---------------- Building now ----------------
   {
     id: "our-game",
+    cover: { color: "peach", icon: "controller" },
     group: "now",
     title: "Our game",
     status: "active",
@@ -186,6 +204,7 @@ const PROJECTS = [
   },
   {
     id: "engraving-preview",
+    cover: { color: "butter", icon: "pen" },
     group: "now",
     title: "Engraving preview",
     status: "planned",
@@ -198,6 +217,7 @@ const PROJECTS = [
   },
   {
     id: "corgi-focus",
+    cover: { color: "rose", icon: "timer" },
     group: "now",
     title: "Corgi focus app",
     status: "planned",
@@ -209,6 +229,7 @@ const PROJECTS = [
   },
   {
     id: "ai-enemy",
+    cover: { color: "lilac", icon: "chat" },
     group: "now",
     title: "Local AI enemy",
     status: "planned",
@@ -223,6 +244,7 @@ const PROJECTS = [
   // ---------------- Game jams ----------------
   {
     id: "game-jams",
+    cover: { color: "sky", icon: "controller" },
     group: "games",
     title: "Game jam games",
     status: "shipped",
@@ -250,7 +272,6 @@ const POSTS = [
 ];
 
 const ABOUT = [
-  "For three years I was a game systems engineer at Maru VR, building construction, creature AI and humanoid AI systems for the VR survival game Bootstrap Island. Before that I built combat and progression systems for Blastronaut at Perfoon Games, and Python data pipelines and dashboards for the Art Index at Kanvas.ai.",
-  "I graduated cum laude in computer science from the University of Tartu and I'm now studying data science at master's level. These days I build software with AI assistants: fast, tested, and aimed at problems people actually have.",
-  "What I enjoy most is finding the solution that's clearly better than the default path, and then explaining it so other people get excited about it too.",
+  "Three years as a game systems engineer at Maru VR, before that Perfoon Games and Kanvas.ai. Computer science at the University of Tartu (cum laude), now a data science master's.",
+  "The fun part for me is the clever solution: the one that's clearly better than the obvious path. I like building it with people I get along with, and then showing it off.",
 ];

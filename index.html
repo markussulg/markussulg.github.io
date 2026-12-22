@@ -7,7 +7,7 @@
   <meta name="description" content="Markus Sulg builds working software for real, messy problems. Projects, demos and writing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -22,10 +22,21 @@
   </header>
 
   <main id="top" class="wrap">
-    <section class="intro">
-      <p class="role" id="role"></p>
-      <h1 id="intro"></h1>
-      <p class="intro-links" id="introLinks"></p>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hello" id="hello"></p>
+        <h1 id="headline"></h1>
+        <p class="sub" id="sub"></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <span class="hero-links" id="introLinks"></span>
+        </div>
+      </div>
+      <div class="portrait" id="portrait">
+        <img class="photo" id="photo" alt="Markus Sulg" width="280" height="280">
+        <!-- draggable stickers are added here by fun.js -->
+      </div>
+      <div class="critter-track" id="critterTrack" aria-hidden="true"></div>
     </section>
 
     <section class="spotlight" id="spotlight" aria-label="Featured project"></section>
@@ -33,7 +44,7 @@
     <section id="work" class="section">
       <div class="section-head">
         <h2>Work</h2>
-        <p class="hint">Open a project for the problem, the result and, where there is one, a live demo.</p>
+        <p class="hint">Click a project to open it.</p>
       </div>
       <div id="groups"></div>
     </section>
@@ -47,18 +58,23 @@
       <div class="section-head"><h2>About</h2></div>
       <div class="about-body">
         <div id="aboutText"></div>
-        <ul class="contact" id="contact"></ul>
+        <div>
+          <p class="off-title">Off the clock</p>
+          <ul class="chips" id="offClock"></ul>
+          <ul class="contact" id="contact"></ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap footer">
-    <span id="footName"></span> · Built with plain HTML, CSS and JavaScript, with help from AI assistants.
+    <span id="footName"></span> · Hand-made with plain HTML, CSS and JavaScript, plus AI assistants. Psst: try poking the critter.
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/demos.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/fun.js"></script>
   <script src="js/notes-ui.js"></script>
 </body>
 </html>
