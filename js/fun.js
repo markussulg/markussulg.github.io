@@ -12,20 +12,25 @@
   const stage = document.getElementById("portrait");
   const photo = document.getElementById("photo");
   const caption = document.getElementById("photoCaption");
-  const mainPhoto = PROFILE.photo;
-  let shown = null; // sticker whose photo is showing
+  // The default sticker (e.g. VR systems) owns the starting portrait and starts selected.
+  // Clicking the selected sticker again goes back to the default.
+  let defaultEl = null, defaultSt = null, shown = null;
 
-  function showPhoto(st, el) {
-    const back = shown === el || !st.photo;
+  function select(st, el) {
     document.querySelectorAll(".sticker.on").forEach((s) => s.classList.remove("on"));
-    photo.classList.add("swap");
-    setTimeout(() => {
-      photo.src = back ? mainPhoto : st.photo;
-      caption.textContent = back ? "" : st.caption || st.text;
-      photo.classList.remove("swap");
-    }, 180);
-    shown = back ? null : el;
-    if (!back) el.classList.add("on");
+    el.classList.add("on");
+    el.setAttribute("aria-pressed", "true");
+    document.querySelectorAll(".sticker").forEach((s) => s !== el && s.setAttribute("aria-pressed", "false"));
+    if (photo.getAttribute("src") !== st.photo) {
+      photo.classList.add("swap");
+      setTimeout(() => { photo.src = st.photo; photo.classList.remove("swap"); }, 180);
+    }
+    caption.textContent = st.caption || st.text;
+    shown = el;
+  }
+  function showPhoto(st, el) {
+    if (shown === el && defaultEl && el !== defaultEl) select(defaultSt, defaultEl);
+    else select(st, el);
   }
 
   // Positions around the photo (% of the stage) and tilt. The bottom centre stays free for the caption.
@@ -38,7 +43,8 @@
     el.className = "sticker" + (st.photo ? " has-photo" : "");
     el.dataset.c = colors[i % colors.length];
     el.innerHTML = (st.photo ? '<svg class="cam" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : "") + st.text.replace(/[<>&]/g, "");
-    if (st.photo) el.setAttribute("aria-label", `${st.text}: show photo`);
+    if (st.photo) { el.setAttribute("aria-label", `${st.text}: show photo`); el.setAttribute("aria-pressed", "false"); }
+    if (st.default && st.photo) { defaultEl = el; defaultSt = st; }
     const [x, y, r] = spots[i];
     el.style.left = x + "%";
     el.style.top = y + "%";
@@ -72,6 +78,8 @@
       else { el.classList.remove("wiggle"); void el.offsetWidth; el.classList.add("wiggle"); }
     });
   });
+
+  if (defaultEl) { photo.src = defaultSt.photo; select(defaultSt, defaultEl); }
 
   // ---------- 2. Critters ----------
   let mouseX = -9999, mouseY = -9999;

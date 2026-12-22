@@ -1,4 +1,4 @@
-# Builds the edited sticker images (robots with logos, engines, thought bubble, snake game).
+# Builds the edited sticker images (AI robots, engine badges, data science loop, thought bubble, Digit crop).
 # Run from the portfolio folder:  python tools/make_stickers.py .
 # Needs: pip install pillow pillow-heif. Reads photos from assets/source/photos (not in git).
 import math, sys
@@ -130,18 +130,55 @@ im = Image.open(src + '55583342387_a7bf631e43_o.jpg').convert('RGB'); w, h = im.
 side = int(.4 * w); left = int(.27 * w); top = int(.07 * h)
 save(im.crop((left, top, left + side, top + side)).resize((S, S), Image.LANCZOS), 'startups-digit.webp')
 
-# Python · ML: the bog walk, with the forest model's accuracy map pinned on top
+# Data science: me -> data -> neural network -> output (the accuracy map) -> back to me
 im = sq(op('IMG_0649.JPG'), .5, .55)
 card = Image.open(ROOT + '/assets/source/accuracy_map_2022_cv_slide.png').convert('RGB')
-cw = W(.44); card = card.resize((cw, int(cw * card.height / card.width)), Image.LANCZOS)
+cw = W(.42); card = card.resize((cw, int(cw * card.height / card.width)), Image.LANCZOS)
 pad = W(.014)
 framed = Image.new('RGBA', (card.width + 2 * pad, card.height + 2 * pad), (255, 255, 255, 255)); framed.paste(card, (pad, pad))
 ImageDraw.Draw(framed).rectangle([0, 0, framed.width - 1, framed.height - 1], outline=O, width=W(.004))
 framed = framed.rotate(-4, expand=True, resample=Image.BICUBIC)
 shadow = Image.new('RGBA', framed.size, (0, 0, 0, 0)); shadow.paste((0, 0, 0, 90), (0, 0), framed.split()[3])
-im = im.convert('RGBA'); x0, y0 = W(.52), W(.035)
+im = im.convert('RGBA'); x0, y0 = W(.54), W(.04)
 im.alpha_composite(shadow, (x0 + W(.012), y0 + W(.014))); im.alpha_composite(framed, (x0, y0))
-save(im.convert('RGB'), 'python-forest.webp')
+d = ImageDraw.Draw(im)
+def badge(x, y, r):
+    d.ellipse([W(x - r - .008), W(y - r - .008), W(x + r + .008), W(y + r + .008)], fill=O)
+    d.ellipse([W(x - r), W(y - r), W(x + r), W(y + r)], fill=(255, 255, 255))
+INK = (31, 75, 128); BLUE = (55, 118, 171); YEL = (255, 212, 59)
+# database (cylinder)
+bx, by, br = .16, .58, .1; badge(bx, by, br)
+cx0, cx1, top, bot, eh = bx - .05, bx + .05, by - .05, by + .05, .022
+d.rectangle([W(cx0), W(top), W(cx1), W(bot)], fill=(207, 227, 251))
+d.line([W(cx0), W(top), W(cx0), W(bot)], fill=INK, width=W(.006)); d.line([W(cx1), W(top), W(cx1), W(bot)], fill=INK, width=W(.006))
+for yy in (by - .016, by + .018): d.arc([W(cx0), W(yy - eh / 2), W(cx1), W(yy + eh / 2)], 0, 180, fill=INK, width=W(.005))
+d.arc([W(cx0), W(bot - eh / 2), W(cx1), W(bot + eh / 2)], 0, 180, fill=INK, width=W(.006))
+d.ellipse([W(cx0), W(top - eh / 2), W(cx1), W(top + eh / 2)], fill=(232, 241, 253), outline=INK, width=W(.006))
+# neural network
+nx, ny, nr = .19, .2, .115; badge(nx, ny, nr)
+layers = [[ny - .03, ny + .03], [ny - .05, ny, ny + .05], [ny - .025, ny + .025]]
+xs = [nx - .06, nx, nx + .06]
+for li in range(2):
+    for y1 in layers[li]:
+        for y2 in layers[li + 1]: d.line([W(xs[li]), W(y1), W(xs[li + 1]), W(y2)], fill=(150, 165, 190), width=W(.003))
+for li, ys in enumerate(layers):
+    for yy in ys:
+        col = BLUE if li == 0 else YEL if li == 2 else (130, 170, 220)
+        d.ellipse([W(xs[li] - .014), W(yy - .014), W(xs[li] + .014), W(yy + .014)], fill=col, outline=INK, width=W(.004))
+# arrows around the loop
+def arrow(pts):
+    for wdt, col in [(.022, O), (.012, (255, 255, 255))]:
+        d.line([(W(x), W(y)) for x, y in pts], fill=col, width=W(wdt), joint='curve')
+    (x1, y1), (x2, y2) = pts[-2], pts[-1]; a = math.atan2(y2 - y1, x2 - x1); L = .04
+    head = [(W(x2 + .01 * math.cos(a)), W(y2 + .01 * math.sin(a))),
+            (W(x2 - L * math.cos(a - .55)), W(y2 - L * math.sin(a - .55))),
+            (W(x2 - L * math.cos(a + .55)), W(y2 - L * math.sin(a + .55)))]
+    d.polygon(head, fill=(255, 255, 255), outline=O, width=W(.005))
+arrow([(.42, .6), (.34, .62), (.28, .6)])            # me -> data
+arrow([(.14, .46), (.12, .4), (.15, .33)])           # data -> network
+arrow([(.31, .16), (.4, .12), (.5, .13)])            # network -> output
+arrow([(.72, .4), (.68, .44), (.6, .46)])            # output -> me
+save(im.convert('RGB'), 'data-science.webp')
 
 # Systems design: thought bubble coming out of my head
 im = sq(op('IMG_4521.HEIC.heif'), .5, .56)
@@ -165,29 +202,4 @@ def arrow(x1, y1, x2, y2):
 arrow(.65, .1, .745, .1); arrow(.79, .135, .74, .19); arrow(.66, .19, .615, .135)
 save(im, 'systems-thinking.webp')
 
-# Python · ML: a snake game in Python's blue and yellow, eating a little tree (the forest model)
-n = 16; px = S // n
-im = Image.new('RGB', (S, S), (24, 28, 40)); d = ImageDraw.Draw(im)
-for i in range(n):
-    for j in range(n):
-        if (i + j) % 2: d.rectangle([i * px, j * px, (i + 1) * px - 1, (j + 1) * px - 1], fill=(29, 34, 48))
-body = [(10, 7), (9, 7), (8, 7), (7, 7), (6, 7), (6, 8), (6, 9), (5, 9), (4, 9), (3, 9), (3, 10), (3, 11), (4, 11), (5, 11)]
-BLUE, YEL = (55, 118, 171), (255, 212, 59)
-for k, (i, j) in enumerate(body):
-    col = BLUE if k < len(body) // 2 else YEL
-    g = px * .08
-    d.rounded_rectangle([i * px + g, j * px + g, (i + 1) * px - g, (j + 1) * px - g], radius=int(px * .25), fill=col)
-hx, hy = body[0]
-for ey in (.32, .68):
-    d.ellipse([hx * px + px * .55, hy * px + px * ey - px * .1, hx * px + px * .75, hy * px + px * ey + px * .1], fill='white')
-d.rectangle([(hx + 1) * px - px * .05, hy * px + px * .45, (hx + 1) * px + px * .25, hy * px + px * .55], fill=(230, 60, 60))
-tx, ty = 13, 7  # the food: a small pixel tree
-d.polygon([(tx * px + px / 2, ty * px + px * .1), (tx * px + px * .9, ty * px + px * .75), (tx * px + px * .1, ty * px + px * .75)], fill=(76, 175, 80))
-d.rectangle([tx * px + px * .42, ty * px + px * .75, tx * px + px * .58, ty * px + px * .95], fill=(121, 85, 72))
-try: f = ImageFont.truetype('consolab.ttf', W(.05))
-except OSError: f = ImageFont.load_default()
-d.text((W(.05), W(.04)), 'SCORE 79.4', font=f, fill=YEL)
-d.text((W(.95), W(.04)), 'import snake', font=f, fill=(150, 170, 200), anchor='ra')
-d.rectangle([W(.012), W(.012), W(.988), W(.988)], outline=BLUE, width=W(.012))
-save(im, 'python-snake.webp')
 print('done')

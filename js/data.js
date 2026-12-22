@@ -8,7 +8,7 @@ const PROFILE = {
   name: "Markus Sulg",
   role: "Game systems engineer",
   location: "Tartu, Estonia",
-  photo: "assets/images/stickers/vr.webp",   // the default portrait
+  photo: "assets/images/stickers/vr.webp",   // the starting portrait (matches the default sticker)
   hello: "Hi, I'm Markus 👋",
   headline: "I make software feel alive.",
   // Smaller line under the headline.
@@ -18,18 +18,20 @@ const PROFILE = {
   // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
   stickers: [
     // Technical skills first; the photo can show the work itself.
-    { text: "VR systems", photo: "", caption: "" },  // the VR photo is already the default portrait
+    // default: true marks the sticker whose photo is the portrait when the page loads.
+    { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing a VR build", default: true },
     { text: "Creature AI", photo: "assets/images/stickers/dog.webp", caption: "Field research on a real creature" },
     { text: "Unreal · Unity · Godot", photo: "assets/images/stickers/engines.webp", caption: "Which engine this time?" },
     { text: "Systems design", photo: "assets/images/stickers/systems-thinking.webp", caption: "Thinking in systems" },
-    { text: "Python · ML", photo: "assets/images/stickers/python-forest.webp", caption: "Forest model accuracy, and an actual forest" },
+    { text: "Data science", photo: "assets/images/stickers/data-science.webp", caption: "Me, data, model, results, repeat" },
     { text: "AI-assisted dev", photo: "assets/images/stickers/ai-friends.webp", caption: "Me and my AI teammates" },
     { text: "Game jams", photo: "assets/images/stickers/first-game-event.webp", caption: "My first game event, 2019" },
-    { text: "Startups", photo: "assets/images/stickers/startups-digit.webp", caption: "With the Digit team" },
+    { text: "5+ startups", photo: "", caption: "" },
     // A little personality
-    { text: "Folklore", photo: "assets/images/stickers/folk.webp", caption: "In my Estonian folk costume" },
-    { text: "Competitive", photo: "assets/images/stickers/marathon.webp", caption: "Tallinn Marathon finish line" },
+    { text: "Events", photo: "assets/images/stickers/startups-digit.webp", caption: "Volunteering at Digit" },
+    { text: "Culture", photo: "assets/images/stickers/folk.webp", caption: "In my Estonian folk costume" },
   ],
+
 
 
 
