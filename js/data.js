@@ -163,6 +163,12 @@ const PROJECTS = [
     result: "79.4% test accuracy on the full task. On the simpler baseline task we raised accuracy from 87% to over 94%.",
     tags: ["Python", "Machine learning", "Real-world data"],
     links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
+    media: {
+      type: "image",
+      src: "assets/forest-species-map.webp",
+      alt: "Map of Estonia where every forest stand is coloured by its predicted main tree species: birch, pine, spruce, grey alder, aspen and black alder",
+      credit: "Predicted main tree species for every Estonian forest stand, 2022. Legend in Estonian: kask = birch, mänd = pine, kuusk = spruce, hall lepp = grey alder, haab = aspen, must lepp = black alder.",
+    },
   },
   {
     id: "data-story",
