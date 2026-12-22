@@ -28,7 +28,8 @@
     if (!back) el.classList.add("on");
   }
 
-  const spots = [[0, 6, -8], [60, -2, 6], [80, 24, -4], [82, 54, 5], [62, 86, 7], [26, 94, -3], [-6, 80, 5], [-10, 52, -6], [-6, 28, 4]];
+  // Positions around the photo (% of the stage) and tilt. The bottom centre stays free for the caption.
+  const spots = [[-4, 4, -8], [34, -6, 4], [70, 4, 6], [84, 30, -4], [84, 56, 5], [72, 82, 7], [-14, 30, 4], [-14, 56, -6], [-6, 82, 5]];
   const colors = ["sky", "mint", "lilac", "peach", "butter", "rose", "sky", "peach", "mint"];
   (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
     const st = typeof raw === "string" ? { text: raw } : raw;
@@ -76,27 +77,41 @@
   let mouseX = -9999, mouseY = -9999;
   document.addEventListener("pointermove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
 
-  const LIZARD = `
-    <svg viewBox="0 0 92 40" width="124" height="54">
-      <ellipse cx="48" cy="36" rx="26" ry="2.5" class="c-shadow"/>
+  // A slim, sandy lizard like the one at 0:23 in the Bootstrap Island trailer:
+  // small pointed head, thin splayed legs with toes and a very long tail.
+  const LIZARD = (() => {
+    // hip, knee, foot for each leg; toes fan out from the foot
+    const leg = (hx, hy, kx, ky, fx, fy, cls) => `
+      <g class="liz-legset ${cls}" style="transform-origin:${hx}px ${hy}px">
+        <polyline points="${hx},${hy} ${kx},${ky} ${fx},${fy}" class="liz-leg"/>
+        <path d="M${fx} ${fy} l2.6 .4 M${fx} ${fy} l1.6 1.6 M${fx} ${fy} l-.6 1.9 M${fx} ${fy} l-2 .9" class="liz-toe"/>
+      </g>`;
+    return `
+    <svg viewBox="0 0 120 38" width="150" height="48">
+      <ellipse cx="62" cy="35.5" rx="30" ry="2" class="c-shadow"/>
       <g class="bobber">
-      <g class="tail">
-        <path d="M33 20.5 Q24 21 16 22.4 L16 25.2 Q24 26.2 33 26.5 Z" class="liz-skin"/>
-        <g class="tail-tip"><path d="M16.6 22.4 Q9 23.4 2 25.6 Q9 25.6 16.6 25.2 Z" class="liz-skin"/></g>
-      </g>
-      <!-- Diagonal pairs move together, like a real lizard: near-front with far-back, then far-front with near-back. -->
-      <path d="M53 24 v8 h3" class="liz-leg back pair-b"/><path d="M41 24 v8 h3" class="liz-leg back pair-a"/>
-      <path d="M57 24 v8 h3" class="liz-leg pair-a"/><path d="M37 24 v8 h3" class="liz-leg pair-b"/>
-      <g class="body">
-        <ellipse cx="46" cy="23" rx="17" ry="6.5" class="liz-skin"/>
-        <ellipse cx="46" cy="26" rx="13" ry="3" class="liz-belly"/>
-        <circle cx="40" cy="20" r="1.6" class="liz-spot"/><circle cx="47" cy="19" r="1.8" class="liz-spot"/><circle cx="54" cy="20.5" r="1.4" class="liz-spot"/>
-        <ellipse cx="67" cy="20" rx="9" ry="5.5" class="liz-skin"/>
-        <circle cx="70" cy="18" r="1.9" class="c-eye pupil" data-cx="70" data-cy="18"/><circle cx="70.6" cy="17.4" r=".6" class="c-shine"/>
-        <path d="M71 22.5 q3 .6 5-.6" class="c-mouth"/>
-      </g>
+        ${leg(68, 23.5, 66, 29, 69, 33, "far pair-b")}${leg(55, 23.5, 52, 29, 54, 33, "far pair-a")}
+        <g class="tail">
+          <path d="M47 19.8 Q37 20.2 26 21.6 L26 23.6 Q37 24.6 47 25 Z" class="liz-skin"/>
+          <path d="M44 21 l-2 1.6 l2 1.6 M38 21.4 l-2 1.3 l2 1.3 M32 21.8 l-1.6 1 l1.6 1" class="liz-band"/>
+          <g class="tail-tip">
+            <path d="M26.6 21.6 Q14 22.8 2 24.6 Q14 24 26.6 23.6 Z" class="liz-skin"/>
+            <path d="M22 22.1 l-1.4 .8 l1.4 .7 M16 22.6 l-1.2 .6 l1.2 .5" class="liz-band"/>
+          </g>
+        </g>
+        <path d="M46 22.3 Q50 17.4 62 17.2 Q72 17.2 78 19.6 L78 25.2 Q70 27.6 60 27.2 Q50 27 46 22.3 Z" class="liz-skin"/>
+        <path d="M50 25.4 Q60 27.6 74 25.4" class="liz-belly"/>
+        <path d="M49 19.6 Q61 15.6 77 18.6" class="liz-stripe"/>
+        <path d="M54 18.4 l1.6 2 M60 17.6 l1.6 2.2 M66 17.8 l1.6 2.2 M72 18.6 l1.4 2" class="liz-band"/>
+        <path d="M76 19.2 Q84 16.6 91.5 20.4 Q92.6 21.6 90.6 22.4 Q84 24.4 76 25 Z" class="liz-skin"/>
+        <path d="M80 18.6 Q85 17.6 89 19.6" class="liz-stripe thin"/>
+        <circle cx="84.2" cy="20.4" r="1.45" class="c-eye pupil" data-cx="84.2" data-cy="20.4"/>
+        <circle cx="84.7" cy="19.9" r=".45" class="c-shine"/>
+        <path d="M86 22.6 q2.6 .5 4.6-.3" class="c-mouth thin"/>
+        ${leg(72, 24, 76, 28.5, 74, 33, "near pair-a")}${leg(57, 24, 53, 28.5, 50, 33, "near pair-b")}
       </g>
     </svg>`;
+  })();
 
   // A maroon land crab, like the one at 0:42 in the Bootstrap Island trailer.
   // Drawn from the left side and mirrored. Every moving part pivots on its real joint
@@ -185,6 +200,23 @@
     let state = "wander", stateT = 0, v = 0;
     const fleeSpeed = opts.fleeSpeed || 5, walk = opts.speed || 1.2;
     const setState = (s, t = 0) => { state = s; stateT = t; };
+    // After an escape, don't wander straight back: carry on a bit further, rest,
+    // then keep picking spots on the far side of where the cursor was for a while.
+    let wary = 0, threatX = 0;
+    const calmDown = () => {
+      const w = track.clientWidth - width;
+      threatX = mouseX - track.getBoundingClientRect().left;
+      target = Math.max(0, Math.min(w, x + dir * (120 + Math.random() * 160)));
+      pause = 0; wary = 420;                   // about 7 seconds
+      setState("wander");
+    };
+    const pickTarget = (w) => {
+      if (wary > 0) {                          // only spots away from the threat
+        const away = threatX < x + width / 2 ? [Math.min(w, x + 40), w] : [0, Math.max(0, x - 40)];
+        return away[0] + Math.random() * Math.max(0, away[1] - away[0]);
+      }
+      return Math.random() * w;
+    };
 
     (function tick() {
       const w = track.clientWidth - width;
@@ -195,10 +227,10 @@
 
       if (state === "dodge") {                 // cornered: leap past the cursor
         want = fleeSpeed * 1.6;
-        if (--stateT <= 0) setState("wander");
+        if (--stateT <= 0) calmDown();
       } else if (state === "flee") {
         want = fleeSpeed;
-        if (dist > 180) setState("wander");     // safe again (wider than the trigger: no flapping)
+        if (dist > 180) calmDown();             // safe again (wider than the trigger: no flapping)
         else if ((dir < 0 && x <= 0) || (dir > 0 && x >= w)) {
           dir = -dir;                            // turn once and dash the other way
           setState("dodge", 40);
@@ -210,13 +242,14 @@
       } else {                                   // wander and idle
         if (pause > 0) pause--;
         else {
-          if (Math.abs(target - x) < 4) { target = Math.random() * w; pause = 50 + Math.random() * 170; }
+          if (Math.abs(target - x) < 4) { target = pickTarget(w); pause = 50 + Math.random() * 170; }
           else { dir = target > x ? 1 : -1; want = walk; }
         }
       }
       v += (want - v) * 0.18;                    // ease speed up and down
       x = Math.max(0, Math.min(w, x + dir * v));
-      if (state === "wander" && (x <= 0 || x >= w)) target = Math.random() * w;
+      if (state === "wander" && (x <= 0 || x >= w)) target = pickTarget(w);
+      if (wary > 0) wary--;
       // Eyes follow the cursor when it's close, otherwise look where the critter is going.
       // Eyes look where the critter is heading (the lizard's drawing is already mirrored,
       // so "ahead" is always +x for it; the crab looks left or right as it scuttles).
@@ -230,13 +263,13 @@
     })();
   }
 
-  critter("lizardTrack", LIZARD, 124, [
+  critter("lizardTrack", LIZARD, 150, [
     "Hi! I'm a lizard. Markus built the AI for creatures like me in Bootstrap Island.",
     "Spot my cousin in the trailer at 0:22.",
     "Idle, wander, flee. That's my whole state machine. Mostly flee.",
     "The work is just below. I'll wait here.",
     "No game engine here. Just plain JavaScript and a lot of courage.",
-  ], { cls: "lizard", label: "A small lizard", speed: 1.3, fleeSpeed: 6, look: 0.7 });
+  ], { cls: "lizard", label: "A small lizard", speed: 1.4, fleeSpeed: 6.5, look: 0.5 });
 
   critter("crabTrack", CRAB, 104, [
     "I'm the game jam crab. I walk sideways, like every jam schedule.",

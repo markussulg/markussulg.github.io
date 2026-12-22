@@ -20,9 +20,9 @@ const PROFILE = {
     // Technical skills first; the photo can show the work itself.
     { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing a VR build" },
     { text: "Creature AI", photo: "assets/images/stickers/dog.webp", caption: "Field research on a real creature" },
-    { text: "Unreal · Unity · Godot", photo: "", caption: "" },
+    { text: "Unreal · Unity · Godot", photo: "assets/images/stickers/engines.webp", caption: "Which engine this time?" }, // placeholder photo
     { text: "Systems design", photo: "assets/images/stickers/systems-thinking.webp", caption: "Thinking in systems" },
-    { text: "Python · ML", photo: "assets/images/stickers/ml-forest.webp", caption: "Forest type predictions for all of Estonia" },
+    { text: "Python · ML", photo: "assets/images/stickers/python-snake.webp", caption: "Python, eating a forest model" },
     { text: "AI-assisted dev", photo: "assets/images/stickers/ai-friends.webp", caption: "Me and my AI teammates" },
     { text: "Game jams since 2019", photo: "assets/images/stickers/first-game-event.webp", caption: "My first game event, 2019" },
     // A little personality
