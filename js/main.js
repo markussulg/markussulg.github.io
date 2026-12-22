@@ -54,8 +54,8 @@
 
   // The picture at the top of a card: its image if it has one, otherwise a coloured cover with its icon.
   function cover(p) {
-    if (p.media && p.media.type === "image")
-      return `<span class="cover cover-img"><img src="${esc(p.media.src)}" alt="" loading="lazy"></span>`;
+    const pic = p.media && (p.media.type === "image" ? p.media.src : p.media.type === "video" ? p.media.poster : "");
+    if (pic) return `<span class="cover cover-img"><img src="${esc(pic)}" alt="" loading="lazy"></span>`;
     const c = p.cover || { color: "sky", icon: "sparkle" };
     return `<span class="cover" data-c="${esc(c.color)}"><span class="cover-big">${icon(c.icon, 72)}</span><span class="cover-small a">${icon(c.icon, 22)}</span><span class="cover-small b">${icon(c.icon, 16)}</span></span>`;
   }
@@ -162,7 +162,7 @@
           ${actions(p, true)}
         </div>
         <div class="spot-side">
-          ${chapters ? `<p class="spot-label"><span class="arrow-up" aria-hidden="true">↑</span> Spot my work in the trailer</p><div class="chapters">${chapters}</div>` : ""}
+          ${chapters ? `<p class="spot-label"><span class="arrow-up" aria-hidden="true">↑</span> Spot my work in the trailer</p><div class="chapters">${chapters}</div>${p.chaptersNote ? `<p class="ch-note">${esc(p.chaptersNote)}</p>` : ""}` : ""}
           ${tags(p)}
           ${credit(p)}
         </div>

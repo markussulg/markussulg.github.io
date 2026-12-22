@@ -133,26 +133,45 @@
     };
     if (calm) { place(); return; }
 
+    // A small state machine: wander -> flee -> (cornered) dodge -> wander.
+    // Direction is only decided when the state changes, so the critter never flickers.
+    let state = "wander", stateT = 0, v = 0;
+    const fleeSpeed = opts.fleeSpeed || 5, walk = opts.speed || 1.2;
+    const setState = (s, t = 0) => { state = s; stateT = t; };
+
     (function tick() {
       const w = track.clientWidth - width;
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      if (Math.hypot(mouseX - cx, mouseY - cy) < 120) {     // flee from the cursor
-        dir = mouseX < cx ? 1 : -1;
-        speed = opts.fleeSpeed || 5;
-        el.classList.add("scared");
-      } else {
-        el.classList.remove("scared");
-        if (pause > 0) { pause--; speed = 0; }
+      const tr = track.getBoundingClientRect();
+      const cx = tr.left + x + width / 2, cy = tr.top + tr.height / 2;
+      const dx = mouseX - cx, dist = Math.hypot(dx, mouseY - cy);
+      let want = 0; // target speed
+
+      if (state === "dodge") {                 // cornered: leap past the cursor
+        want = fleeSpeed * 1.6;
+        if (--stateT <= 0) setState("wander");
+      } else if (state === "flee") {
+        want = fleeSpeed;
+        if (dist > 180) setState("wander");     // safe again (wider than the trigger: no flapping)
+        else if ((dir < 0 && x <= 0) || (dir > 0 && x >= w)) {
+          dir = -dir;                            // turn once and dash the other way
+          setState("dodge", 40);
+          el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+        }
+      } else if (dist < 110) {                  // start fleeing, away from the cursor
+        dir = Math.abs(dx) > 8 ? (dx < 0 ? 1 : -1) : (x < w / 2 ? 1 : -1);
+        setState("flee");
+      } else {                                   // wander and idle
+        if (pause > 0) pause--;
         else {
           if (Math.abs(target - x) < 4) { target = Math.random() * w; pause = 50 + Math.random() * 170; }
-          dir = target > x ? 1 : -1;
-          speed = opts.speed || 1.2;
+          else { dir = target > x ? 1 : -1; want = walk; }
         }
       }
-      x = Math.max(0, Math.min(w, x + dir * speed));
-      if (x <= 0 || x >= w) target = Math.random() * w;
-      el.classList.toggle("walking", speed > 0);
+      v += (want - v) * 0.18;                    // ease speed up and down
+      x = Math.max(0, Math.min(w, x + dir * v));
+      if (state === "wander" && (x <= 0 || x >= w)) target = Math.random() * w;
+      el.classList.toggle("scared", state !== "wander");
+      el.classList.toggle("walking", v > 0.3);
       place();
       requestAnimationFrame(tick);
     })();

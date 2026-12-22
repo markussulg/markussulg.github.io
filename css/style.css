@@ -21,6 +21,7 @@
   --lilac: #e3dafb;  --lilac-ink: #4b3696;
   --butter: #fbecb0; --butter-ink: #7a5a00;
   --rose: #fbd6e1;   --rose-ink: #8a2a4a;
+  --red: #ffd3cc;    --red-ink: #a3201a;
   --radius: 18px;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
@@ -48,6 +49,7 @@
     --lilac: #2e2650;  --lilac-ink: #dcd1fb;
     --butter: #3d3315; --butter-ink: #f7e4a0;
     --rose: #45222f;   --rose-ink: #fbc9d8;
+    --red: #4d1d1a;    --red-ink: #ffc4bb;
     color-scheme: dark;
   }
 }
@@ -57,6 +59,7 @@
 [data-c="lilac"]  { --c: var(--lilac);  --ci: var(--lilac-ink); }
 [data-c="butter"] { --c: var(--butter); --ci: var(--butter-ink); }
 [data-c="rose"]   { --c: var(--rose);   --ci: var(--rose-ink); }
+[data-c="red"]    { --c: var(--red);    --ci: var(--red-ink); }
 
 /* ============ Base ============ */
 * { box-sizing: border-box; }
@@ -428,3 +431,6 @@ a.media { text-decoration: none; cursor: zoom-in; }
   .site-header nav a[href="#writing"] { display: none; }
   .name { font-size: 17px; }
 }
+.ch-note { font-size: 14px; color: var(--faint) !important; margin: -4px 0 0 !important; }
+.cover-img img { object-position: center; }
+#art-index .cover-img img { object-position: 62% 0; }

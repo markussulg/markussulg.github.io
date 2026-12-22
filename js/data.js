@@ -10,9 +10,9 @@ const PROFILE = {
   location: "Tartu, Estonia",
   photo: "assets/markus.webp",
   hello: "Hi, I'm Markus 👋",
-  headline: "I like creating experiences people enjoy.",
+  headline: "I make things that react to you.",
   sub:
-    "Game systems engineer from Tartu. For three years I built creatures, construction and AI for a VR game on Steam. Now I make my own games and tools, and study data science. As a kid I wanted to be an inventor. I'm working on it.",
+    "Lizards that run away, shelters that snap together in VR, and a tower defence game rooted in folklore. I'm a game systems engineer from Tartu: I spent three years bringing a VR island to life, and now I build my own games and tools. Kid me wanted to be an inventor. Still working on it.",
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
   // photo: a picture in assets/ (square works best), caption: a short line shown under it.
   stickers: [
@@ -37,7 +37,7 @@ const PROFILE = {
 const GROUPS = [
   // theme: the colour of the group's band (peach, mint, sky, lilac, butter, rose)
   // style: "wip" draws its cards as work in progress
-  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
+  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "red", icon: "vr" },
   { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
   { id: "now", title: "Building now", hint: "Work in progress. These cards fill in as I go.", theme: "butter", icon: "hammer", style: "wip" },
   // Game jams have their own section further down (see the game-jams project).
@@ -49,7 +49,7 @@ const GROUPS = [
 //   status:     "shipped" | "active" | "planned"
 //   featured:   true on ONE project puts it in the big spotlight at the top.
 //   cover:      { color, icon } picture on the card when there's no image yet.
-//               colors: peach, mint, sky, lilac, butter, rose
+//               colors: peach, mint, sky, lilac, butter, rose, red
 //               icons:  vr, shield, hammer, critter, bolt, tree, sparkle, chart, controller, pen, timer, chat
 //   media:      { type: "image", src: "assets/...", alt, credit, scroll: true }
 //               { type: "video", src: "assets/clip.mp4", poster: "assets/..." }
@@ -73,15 +73,18 @@ const PROJECTS = [
     oneLiner: "A VR survival game by Maru VR on Steam. I spent three years building its construction, creatures and AI.",
     // Clickable timestamps: each one plays the trailer from that moment.
     chapters: [
-      { label: "Creature AI", t: 22 },
-      { label: "Construction system", t: 61 },
+      { label: "Critter", t: 22 },
+      { label: "Creatures", t: 61 },
+      { label: "Construction system", t: 70 },
+      { label: "More creatures", t: 80 },
     ],
+    chaptersNote: "More of my creatures turn up throughout.",
     tags: ["Unreal Engine", "C++", "VR", "Gameplay AI"],
     links: { store: "https://store.steampowered.com/app/1942110/Bootstrap_Island/" },
     media: {
       type: "youtube",
       id: "KSomvTkmJlU",
-      start: 61,
+      start: 22,
       title: "Bootstrap Island launch trailer",
       credit:
         "Video: Bootstrap Island launch trailer © Maru VR, from the official YouTube channel.",
@@ -144,7 +147,14 @@ const PROJECTS = [
       ["Combat:", "a complete wave-based combat system."],
       ["Progression:", "introductory story progression and an achievements framework built from scratch."],
       ["Construction:", "integrated and scaled a modular construction framework into the game."],
+      ["Bachelor's thesis:", "my thesis work on the game's automation building, shown in the clip."],
     ],
+    media: {
+      type: "video",
+      src: "assets/blastronaut-automation.mp4",
+      poster: "assets/blastronaut-automation.webp",
+      credit: "Automation building in Blastronaut by Perfoon Games, from my thesis work.",
+    },
     tags: ["Game systems", "Progression", "Steam"],
     links: {},
   },
@@ -209,10 +219,16 @@ const PROJECTS = [
     id: "our-game",
     cover: { color: "peach", icon: "controller" },
     group: "now",
-    title: "Our game",
+    title: "Folklore Tower Defence",
     status: "active",
-    year: "2026–",
-    oneLiner: "A game built by two people: an artist and me, developing with AI coding assistants.",
+    year: "Working title",
+    oneLiner: "A tower defence game rooted in folklore, built by two people: an artist and me, developing with AI coding assistants.",
+    media: {
+      type: "image",
+      src: "assets/folklore-td.webp",
+      alt: "Isometric tower defence board on a mossy field, with folklore-inspired towers, enemies on the path and a wave 7 damage panel",
+      credit: "Work-in-progress gameplay. Art by my teammate.",
+    },
     problem: "How fast can a two-person team ship a playable game when one of them works with AI assistants?",
     approach: "Small vertical slices, an AI-assisted workflow I document in a dev log, and early playtests.",
     goal: "A playable build by mid-March 2027, tested by 10 players.",
