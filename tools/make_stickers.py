@@ -174,10 +174,10 @@ def arrow(pts):
             (W(x2 - L * math.cos(a - .55)), W(y2 - L * math.sin(a - .55))),
             (W(x2 - L * math.cos(a + .55)), W(y2 - L * math.sin(a + .55)))]
     d.polygon(head, fill=(255, 255, 255), outline=O, width=W(.005))
-arrow([(.52, .58), (.4, .62), (.28, .6)])            # me -> data
+arrow([(.37, .74), (.31, .73), (.26, .66)])          # me -> data (starts beside me, under my arm)
 arrow([(.14, .46), (.12, .4), (.15, .33)])           # data -> network
 arrow([(.32, .16), (.43, .12), (.55, .13)])           # network -> output
-arrow([(.79, .35), (.76, .39), (.68, .4)])           # output -> me
+arrow([(.82, .35), (.8, .39), (.73, .4)])            # output -> me (stops just short of my head)
 save(im.convert('RGB'), 'data-science.webp')
 
 # Systems design: thought bubble coming out of my head
