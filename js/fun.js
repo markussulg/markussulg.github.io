@@ -34,7 +34,7 @@
   }
 
   // Positions around the photo (% of the stage) and tilt. The bottom centre stays free for the caption.
-  const spots = [[-6, 2, -8], [24, -7, 4], [54, -7, -3], [80, 4, 6], [86, 30, -4], [86, 56, 5], [74, 82, 7], [-16, 30, 4], [-16, 56, -6], [-8, 82, 5]];
+  const spots = [[-6, 2, -8], [28, -7, 4], [66, -4, -3], [86, 24, 6], [86, 52, -4], [74, 80, 5], [-16, 30, 4], [-16, 56, -6], [-8, 82, 5]];
   const colors = ["sky", "mint", "lilac", "peach", "butter", "rose", "sky", "lilac", "peach", "mint"];
   (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
     const st = typeof raw === "string" ? { text: raw } : raw;

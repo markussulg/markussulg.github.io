@@ -26,7 +26,6 @@ const PROFILE = {
     { text: "Data science", photo: "assets/images/stickers/data-science.webp", caption: "Me, data, model, results, repeat" },
     { text: "AI-assisted dev", photo: "assets/images/stickers/ai-friends.webp", caption: "Me and my AI teammates" },
     { text: "Game jams", photo: "assets/images/stickers/first-game-event.webp", caption: "My first game event, 2019" },
-    { text: "5+ startups", photo: "", caption: "" },
     // A little personality
     { text: "Events", photo: "assets/images/stickers/startups-digit.webp", caption: "Volunteering at Digit" },
     { text: "Culture", photo: "assets/images/stickers/folk.webp", caption: "In my Estonian folk costume" },

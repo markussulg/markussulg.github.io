@@ -131,15 +131,15 @@ side = int(.4 * w); left = int(.27 * w); top = int(.07 * h)
 save(im.crop((left, top, left + side, top + side)).resize((S, S), Image.LANCZOS), 'startups-digit.webp')
 
 # Data science: me -> data -> neural network -> output (the accuracy map) -> back to me
-im = sq(op('IMG_0649.JPG'), .5, .55)
+im = sq(op('IMG_0649.JPG'), .38, .55, .8)   # zoomed a little so I sit right of centre
 card = Image.open(ROOT + '/assets/source/accuracy_map_2022_cv_slide.png').convert('RGB')
-cw = W(.42); card = card.resize((cw, int(cw * card.height / card.width)), Image.LANCZOS)
+cw = W(.38); card = card.resize((cw, int(cw * card.height / card.width)), Image.LANCZOS)
 pad = W(.014)
 framed = Image.new('RGBA', (card.width + 2 * pad, card.height + 2 * pad), (255, 255, 255, 255)); framed.paste(card, (pad, pad))
 ImageDraw.Draw(framed).rectangle([0, 0, framed.width - 1, framed.height - 1], outline=O, width=W(.004))
 framed = framed.rotate(-4, expand=True, resample=Image.BICUBIC)
 shadow = Image.new('RGBA', framed.size, (0, 0, 0, 0)); shadow.paste((0, 0, 0, 90), (0, 0), framed.split()[3])
-im = im.convert('RGBA'); x0, y0 = W(.54), W(.04)
+im = im.convert('RGBA'); x0, y0 = W(.58), W(.03)
 im.alpha_composite(shadow, (x0 + W(.012), y0 + W(.014))); im.alpha_composite(framed, (x0, y0))
 d = ImageDraw.Draw(im)
 def badge(x, y, r):
@@ -174,10 +174,10 @@ def arrow(pts):
             (W(x2 - L * math.cos(a - .55)), W(y2 - L * math.sin(a - .55))),
             (W(x2 - L * math.cos(a + .55)), W(y2 - L * math.sin(a + .55)))]
     d.polygon(head, fill=(255, 255, 255), outline=O, width=W(.005))
-arrow([(.42, .6), (.34, .62), (.28, .6)])            # me -> data
+arrow([(.52, .58), (.4, .62), (.28, .6)])            # me -> data
 arrow([(.14, .46), (.12, .4), (.15, .33)])           # data -> network
-arrow([(.31, .16), (.4, .12), (.5, .13)])            # network -> output
-arrow([(.72, .4), (.68, .44), (.6, .46)])            # output -> me
+arrow([(.32, .16), (.43, .12), (.55, .13)])           # network -> output
+arrow([(.79, .35), (.76, .39), (.68, .4)])           # output -> me
 save(im.convert('RGB'), 'data-science.webp')
 
 # Systems design: thought bubble coming out of my head
