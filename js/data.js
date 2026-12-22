@@ -8,36 +8,39 @@ const PROFILE = {
   name: "Markus Sulg",
   role: "Game systems engineer",
   location: "Tartu, Estonia",
-  photo: "assets/markus.webp",
+  photo: "assets/images/markus.webp",
   hello: "Hi, I'm Markus 👋",
-  headline: "I make things that react to you.",
-  sub:
-    "Lizards that run away, shelters that snap together in VR, and a tower defence game rooted in folklore. I'm a game systems engineer from Tartu: I spent three years bringing a VR island to life, and now I build my own games and tools. Kid me wanted to be an inventor. Still working on it.",
+  headline: "I create unique experiences.",
+  // Smaller line under the headline.
+  dream: "Still following my childhood dream of becoming an inventor.",
+  sub: "Game systems engineer from Tartu. Three years bringing a VR island to life. Now building my own games and tools.",
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
-  // photo: a picture in assets/ (square works best), caption: a short line shown under it.
+  // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
   stickers: [
-    { text: "VR systems", photo: "", caption: "" },
+    { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing in VR" },
+    { text: "Folk dancer", photo: "assets/images/stickers/folk.webp", caption: "In my folk costume" },
+    { text: "Runner", photo: "assets/images/stickers/marathon.webp", caption: "Tallinn Marathon finish line" },
+    { text: "Bog walks", photo: "assets/images/stickers/bog.webp", caption: "Out on a bog boardwalk" },
+    { text: "Traveller", photo: "assets/images/stickers/hungary.webp", caption: "In Hungary" },
+    { text: "Dog friend", photo: "assets/images/stickers/dog.webp", caption: "With a very good dog" },
     { text: "Game AI", photo: "", caption: "" },
-    { text: "Game jams", photo: "", caption: "" },
-    { text: "Folk dancer", photo: "", caption: "" },   // TODO: folk dance photo
-    { text: "Floorball", photo: "", caption: "" },     // TODO: floorball photo
     { text: "Inventor", photo: "", caption: "" },
   ],
   // Contact section. Empty values are hidden.
   contactText:
     "Want to make something together, talk about a role, or just say hi? I'm happiest with a real conversation, so message me.",
   email: "markus7sulg@gmail.com",
-  discord: "", // TODO: your Discord username
+  discord: "https://discord.com/users/216925224027815936",
   linkedin: "https://www.linkedin.com/in/markussulg/",
   github: "https://github.com/markussulg",
-  cv: "assets/cv.pdf",
+  cv: "assets/docs/cv.pdf",
 };
 
 // Groups in the Work section, in display order.
 const GROUPS = [
   // theme: the colour of the group's band (peach, mint, sky, lilac, butter, rose)
   // style: "wip" draws its cards as work in progress
-  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "red", icon: "vr" },
+  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
   { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
   { id: "now", title: "Building now", hint: "Work in progress. These cards fill in as I go.", theme: "butter", icon: "hammer", style: "wip" },
   // Game jams have their own section further down (see the game-jams project).
@@ -151,8 +154,8 @@ const PROJECTS = [
     ],
     media: {
       type: "video",
-      src: "assets/blastronaut-automation.mp4",
-      poster: "assets/blastronaut-automation.webp",
+      src: "assets/video/blastronaut-automation.mp4",
+      poster: "assets/images/blastronaut-automation.webp",
       credit: "Automation building in Blastronaut by Perfoon Games, from my thesis work.",
     },
     tags: ["Game systems", "Progression", "Steam"],
@@ -175,7 +178,7 @@ const PROJECTS = [
     links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
     media: {
       type: "image",
-      src: "assets/forest-species-map.webp",
+      src: "assets/images/forest-species-map.webp",
       alt: "Map of Estonia where every forest stand is coloured by its predicted main tree species: birch, pine, spruce, grey alder, aspen and black alder",
       credit: "Predicted main tree species for every Estonian forest stand, 2022. Legend in Estonian: kask = birch, mänd = pine, kuusk = spruce, hall lepp = grey alder, haab = aspen, must lepp = black alder.",
     },
@@ -207,7 +210,7 @@ const PROJECTS = [
     links: { code: "https://github.com/kanvas-ai/artindex" },
     media: {
       type: "image",
-      src: "assets/artindex-europe.webp",
+      src: "assets/images/artindex-europe.webp",
       alt: "The Kanvas.ai Europe art index dashboard: price index and volume charts and treemaps of sales by artist and auction house",
       scroll: true,
       credit: "Europe art index dashboard, Kanvas.ai. Hover to scroll, click to open full size.",
@@ -225,7 +228,7 @@ const PROJECTS = [
     oneLiner: "A tower defence game rooted in folklore, built by two people: an artist and me, developing with AI coding assistants.",
     media: {
       type: "image",
-      src: "assets/folklore-td.webp",
+      src: "assets/images/folklore-td.webp",
       alt: "Isometric tower defence board on a mossy field, with folklore-inspired towers, enemies on the path and a wave 7 damage panel",
       credit: "Work-in-progress gameplay. Art by my teammate.",
     },

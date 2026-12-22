@@ -10,9 +10,5 @@ desktop.ini
 # Private notes on the portfolio (shown only on localhost)
 js/notes.js
 
-# Original source files kept locally; the site uses smaller web versions
-assets/Video Project 1.mp4
-assets/automation.gif
-assets/species_map_2022.png
-assets/species_map_2022_slide.png
-assets/accuracy_map_2022_cv_slide.png
+# Original, full-size source files (photos, raw video, zips). The site uses smaller web copies.
+assets/source/

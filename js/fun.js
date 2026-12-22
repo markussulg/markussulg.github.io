@@ -28,15 +28,15 @@
     if (!back) el.classList.add("on");
   }
 
-  const spots = [[0, 8, -8], [66, 2, 6], [78, 42, -4], [66, 82, 7], [-2, 76, 5], [-6, 42, -6]];
-  const colors = ["peach", "mint", "sky", "lilac", "butter", "rose"];
+  const spots = [[0, 8, -8], [62, 0, 6], [80, 30, -4], [78, 62, 5], [62, 86, 7], [-2, 84, 5], [-8, 58, -6], [-6, 32, 4]];
+  const colors = ["peach", "mint", "sky", "lilac", "butter", "rose", "mint", "peach"];
   (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
     const st = typeof raw === "string" ? { text: raw } : raw;
     const el = document.createElement("button");
     el.type = "button";
     el.className = "sticker" + (st.photo ? " has-photo" : "");
     el.dataset.c = colors[i % colors.length];
-    el.innerHTML = (st.photo ? '<span class="cam" aria-hidden="true">📷</span>' : "") + st.text.replace(/[<>&]/g, "");
+    el.innerHTML = (st.photo ? '<svg class="cam" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>' : "") + st.text.replace(/[<>&]/g, "");
     if (st.photo) el.setAttribute("aria-label", `${st.text}: show photo`);
     const [x, y, r] = spots[i];
     el.style.left = x + "%";
@@ -80,8 +80,9 @@
     <svg viewBox="0 0 92 40" width="124" height="54">
       <ellipse cx="48" cy="36" rx="26" ry="2.5" class="c-shadow"/>
       <g class="tail"><path d="M31 21 Q16 21 3 29 Q17 27 31 27 Z" class="liz-skin"/></g>
-      <g class="legs-a"><path d="M58 25 l3 7 l4 1" class="liz-leg"/><path d="M36 25 l-3 7 l-4 1" class="liz-leg"/></g>
-      <g class="legs-b"><path d="M55 25 l-2 7 l-4 1" class="liz-leg back"/><path d="M39 25 l3 7 l4 1" class="liz-leg back"/></g>
+      <!-- Diagonal pairs move together, like a real lizard: near-front with far-back, then far-front with near-back. -->
+      <path d="M53 24 v8 h3" class="liz-leg back pair-b"/><path d="M41 24 v8 h3" class="liz-leg back pair-a"/>
+      <path d="M57 24 v8 h3" class="liz-leg pair-a"/><path d="M37 24 v8 h3" class="liz-leg pair-b"/>
       <g class="body">
         <ellipse cx="46" cy="23" rx="17" ry="6.5" class="liz-skin"/>
         <ellipse cx="46" cy="26" rx="13" ry="3" class="liz-belly"/>

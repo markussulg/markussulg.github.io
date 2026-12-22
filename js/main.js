@@ -117,6 +117,7 @@
     $("footName").textContent = `© ${new Date().getFullYear()} ${PROFILE.name}`;
     $("hello").textContent = PROFILE.hello;
     $("headline").textContent = PROFILE.headline;
+    $("dream").textContent = PROFILE.dream || "";
     $("sub").textContent = PROFILE.sub;
     $("photo").src = PROFILE.photo;
     $("cvNav").href = PROFILE.cv;
@@ -125,7 +126,9 @@
     $("contactText").textContent = PROFILE.contactText || "";
     const btns = [
       PROFILE.email && ["Email me", `mailto:${PROFILE.email}`, PROFILE.email, true],
-      PROFILE.discord && ["Discord", "", PROFILE.discord, false],
+      PROFILE.discord && (PROFILE.discord.startsWith("http")
+        ? ["Discord", PROFILE.discord, "Send me a message", false]
+        : ["Discord", "", PROFILE.discord, false]),   // a plain username is copied on click
       PROFILE.linkedin && ["LinkedIn", PROFILE.linkedin, "markussulg", false],
     ].filter(Boolean);
     $("contactButtons").innerHTML = btns

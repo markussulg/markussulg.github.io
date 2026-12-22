@@ -12,7 +12,10 @@ A minimal portfolio: one featured project in the spotlight, project cards that o
 | `css/style.css` | All styling. Colours are the variables at the top. |
 | `index.html` | Page skeleton. |
 | `posts/` | Writing. Copy the existing post as a template. |
-| `assets/` | CV, screenshots and video clips. |
+| `assets/images/` | Web-sized pictures: photo, project images, `stickers/` for the hero. |
+| `assets/video/` | Short, compressed clips. |
+| `assets/docs/` | The CV. |
+| `assets/source/` | Your full-size originals. Ignored by git, never published. |
 
 ## Add a project
 
@@ -20,7 +23,7 @@ Copy one block in `PROJECTS` in `js/data.js`. Useful fields:
 
 - `status`: `shipped`, `active` or `planned`
 - `featured: true` puts the project in the big spotlight (use it on one project)
-- `media: { type: "image", src: "assets/game.png" }` or `{ type: "video", src: "assets/game.mp4", poster: "assets/game.png" }`. Short, muted MP4 clips (under ~5 MB) work best.
+- `media: { type: "image", src: "assets/images/game.webp" }` or `{ type: "video", src: "assets/video/game.mp4", poster: "assets/images/game.webp" }`. Short, muted MP4 clips (under ~5 MB) work best.
 - `media: { type: "youtube", id: "KSomvTkmJlU", start: 61, credit: "..." }` embeds a public YouTube video from a given second. Only the thumbnail loads until the visitor clicks play. Use this for footage owned by someone else (credit them), instead of downloading and re-uploading it.
 - `highlights: [["Label:", "what you did"], ...]` for a short bullet list
 - `links: { store, demo, code, writeup, video, site }`

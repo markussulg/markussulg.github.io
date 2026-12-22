@@ -95,7 +95,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
   gap: 40px; align-items: center; padding: 56px 0 84px;
 }
 .hello { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0 0 10px; color: var(--accent); }
-.hero h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin: 0 0 22px; font-weight: 800; letter-spacing: -0.035em; }
+.hero h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.035em; }
 .sub { font-size: 18px; color: var(--muted); max-width: 34rem; margin: 0 0 28px; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
 .hero-links { display: flex; gap: 18px; font-size: 15px; }
@@ -125,7 +125,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .photo-caption { position: absolute; left: 0; right: 0; bottom: -6px; margin: 0; text-align: center; font: 600 15px var(--display); color: var(--muted); min-height: 1.4em; }
 .sticker { font-family: var(--font); }
 .sticker.has-photo { cursor: pointer; }
-.sticker .cam { margin-right: 5px; font-size: 12px; }
+.sticker .cam { margin-right: 5px; vertical-align: -2px; }
 .sticker.on { background: var(--ci); color: var(--c); }
 .sticker.wiggle { animation: wiggle .4s; }
 @keyframes wiggle { 25% { transform: rotate(calc(var(--r) - 6deg)); } 75% { transform: rotate(calc(var(--r) + 6deg)); } }
@@ -151,15 +151,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .critter svg g { transform-box: fill-box; }
 .lizard .tail { transform-origin: 100% 50%; }
 .lizard.walking .tail { animation: sway .3s ease-in-out infinite alternate; }
-.lizard.walking .legs-a { animation: step .3s ease-in-out infinite alternate; }
-.lizard.walking .legs-b { animation: step .3s ease-in-out infinite alternate-reverse; }
-.lizard.walking .body { animation: bob .3s ease-in-out infinite alternate; }
+.lizard .liz-leg { transform-box: fill-box; transform-origin: 30% 0; }
+.lizard.walking .pair-a { animation: legswing .34s ease-in-out infinite alternate; }
+.lizard.walking .pair-b { animation: legswing .34s ease-in-out infinite alternate-reverse; }
+.lizard.walking .body { animation: bob .17s ease-in-out infinite alternate; }
+.lizard.walking.scared .pair-a, .lizard.walking.scared .pair-b { animation-duration: .16s; }
+.lizard.walking.scared .tail, .lizard.walking.scared .body { animation-duration: .08s; }
+@keyframes legswing { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
 .crab .claw-l { transform-origin: 100% 100%; }
 .crab .claw-r { transform-origin: 0 100%; }
 .crab.walking .legs-a { animation: step .18s linear infinite alternate; }
 .crab.walking .claw-l, .crab.hop .claw-l { animation: snapL .3s ease-in-out infinite alternate; }
 .crab.walking .claw-r, .crab.hop .claw-r { animation: snapR .3s ease-in-out infinite alternate; }
-.critter.scared .c-eye { transform: scale(1.25); transform-origin: center; }
 .critter.hop svg { animation: hop .5s cubic-bezier(.3, .7, .4, 1.4); }
 @keyframes bob { to { transform: translateY(-1.5px); } }
 @keyframes step { to { transform: translateY(-2.5px); } }
@@ -434,3 +437,6 @@ a.media { text-decoration: none; cursor: zoom-in; }
 .ch-note { font-size: 14px; color: var(--faint) !important; margin: -4px 0 0 !important; }
 .cover-img img { object-position: center; }
 #art-index .cover-img img { object-position: 62% 0; }
+.dream { font: 600 clamp(18px, 2vw, 22px) var(--display); color: var(--accent); margin: 0 0 18px; }
+.sticker { padding: 6px 12px; font-size: 13px; }
+.hello { color: var(--muted); }
