@@ -17,6 +17,8 @@ What was decided and why, newest last. Don't reverse one without asking Markus.
   Game jams get their own dark band instead of a group.
 - **Hero**: headline "I make software feel alive." with the smaller line "Kid me wanted to
   be an inventor. I'm getting there." Role: "Game systems engineer" (not "Applied AI engineer").
+  The intro stays game-focused; data and AI work is shown through stickers and the
+  Data and machine learning group, not the hero text (decided 23 Dec 2026).
 - **Default portrait is the VR photo.** The VR systems sticker starts selected.
 - **Stickers show technical skills first**, each revealing a related photo: VR systems,
   Creature AI, Unreal · Unity · Godot, Systems design, Data science, AI-assisted dev,
