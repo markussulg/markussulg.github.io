@@ -1,6 +1,7 @@
 // ============================================================
 //  SITE CONTENT: edit this file to update the site.
 //  Adding a project = copying one block in PROJECTS and editing it.
+//  Empty links ("") are hidden on the page, so placeholders are safe.
 // ============================================================
 
 const PROFILE = {
@@ -12,25 +13,37 @@ const PROFILE = {
   email: "markus7sulg@gmail.com",
   github: "https://github.com/markussulg",
   linkedin: "https://www.linkedin.com/in/markussulg/",
+  itch: "", // TODO: your itch.io page, e.g. "https://markussulg.itch.io"
   cv: "assets/cv.pdf",
 };
 
+// Groups in the Work section, in display order.
+const GROUPS = [
+  { id: "pro", title: "Professional", hint: "Shipped games and client work." },
+  { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data." },
+  { id: "now", title: "Building now", hint: "Current projects. These cards fill in as the work happens." },
+  { id: "games", title: "Game jams", hint: "" },
+];
+
 // ------------------------------------------------------------
 // PROJECTS
+//   group:      one of the GROUPS ids above
 //   status:     "shipped" | "active" | "planned"
 //   featured:   true on ONE project puts it in the big spotlight at the top.
-//   media:      { type: "image", src: "assets/..." }
+//   media:      { type: "image", src: "assets/...", alt, credit, scroll: true }
 //               { type: "video", src: "assets/clip.mp4", poster: "assets/..." }
 //               { type: "youtube", id: "VIDEO_ID", start: 61, credit: "..." }
-//               Leave out until you have one; a clean placeholder is shown.
 //   highlights: [["Short label", "what you did"], ...]
-//   links:      { store, demo, code, writeup, video, site }
+//   games:      [{ title, blurb, url }]  playable games list (url "" = coming soon)
+//   links:      { store, demo, code, writeup, video, site, itch }
 //   demo:       name of a demo in js/demos.js. It runs inside the opened card.
 //   result:     only a real, measured outcome. Leave "" until you have one.
 // ------------------------------------------------------------
 const PROJECTS = [
+  // ---------------- Professional ----------------
   {
     id: "bootstrap-island",
+    group: "pro",
     featured: true,
     title: "Bootstrap Island",
     status: "shipped",
@@ -55,20 +68,20 @@ const PROJECTS = [
     },
   },
   {
-    id: "our-game",
-    title: "Our game",
-    status: "active",
-    year: "2026–",
-    oneLiner: "A game built by two people: an artist and me, developing with AI coding assistants.",
-    problem: "How fast can a two-person team ship a playable game when one of them works with AI assistants?",
-    approach: "Small vertical slices, an AI-assisted workflow I document in a dev log, and early playtests.",
-    goal: "A playable build by mid-March 2027, tested by 10 players.",
-    result: "",
-    tags: ["Game dev", "AI-assisted development"],
-    links: { writeup: "posts/how-i-build-a-game-with-ai.html" },
+    // Kept general on purpose until Maru VR confirms what can be shared.
+    id: "vr-training",
+    group: "pro",
+    title: "VR training simulator for emergency services",
+    status: "shipped",
+    year: "Client project",
+    oneLiner: "Training software for real professionals, built at Maru VR for a client.",
+    highlights: [["Details coming:", "I'm checking with Maru VR what I can share about this project."]],
+    tags: ["VR", "Training simulation", "Unreal Engine"],
+    links: {},
   },
   {
     id: "vr-construction",
+    group: "pro",
     title: "Modular VR construction system",
     status: "shipped",
     year: "Bootstrap Island",
@@ -82,6 +95,7 @@ const PROJECTS = [
   },
   {
     id: "creature-ai",
+    group: "pro",
     title: "Creature and humanoid AI",
     status: "shipped",
     year: "Bootstrap Island",
@@ -97,6 +111,7 @@ const PROJECTS = [
   },
   {
     id: "blastronaut",
+    group: "pro",
     title: "Blastronaut",
     status: "shipped",
     year: "2023",
@@ -109,43 +124,117 @@ const PROJECTS = [
     tags: ["Game systems", "Progression", "Steam"],
     links: {},
   },
+
+  // ---------------- Data and machine learning ----------------
+  {
+    id: "forest-types",
+    group: "data",
+    title: "Estonian forest types: monitoring and prediction",
+    status: "shipped",
+    year: "ML course project",
+    oneLiner: "A machine learning model that predicts the forest type of Estonian forest stands, trained on real national data.",
+    problem: "Predict forest types at national scale, using every forest stand recorded since 2022: about 700,000 stands.",
+    approach: "A team project for a machine learning course: data preparation, a simpler baseline task, then a model for the full task.",
+    result: "79.4% test accuracy on the full task. On the simpler baseline task we raised accuracy from 87% to over 94%.",
+    tags: ["Python", "Machine learning", "Real-world data"],
+    links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
+  },
+  {
+    id: "data-story",
+    group: "data",
+    title: "Interactive data story",
+    status: "planned",
+    year: "Jan 2027",
+    oneLiner: "A data visualisation project built as an interactive website, ideally on the forest data.",
+    goal: "A page where readers explore the data themselves instead of reading static charts.",
+    tags: ["Data visualisation", "Web"],
+    links: {},
+  },
   {
     id: "art-index",
-    title: "Estonian Art Index data pipelines",
+    group: "data",
+    title: "Art Index dashboards",
     status: "shipped",
     year: "2022–2023",
-    oneLiner: "Python pipelines and visualisations of historical art auction data at Kanvas.ai.",
-    problem: "Turning scattered historical auction records into a market index people can read.",
+    oneLiner: "Interactive dashboards of European and Estonian art auction data, built in Python and Streamlit at Kanvas.ai.",
+    problem: "Turn scattered historical auction records into a market index that investors can read.",
     approach:
-      "Backend pipelines in Python to collect, clean and structure the data, plus multi-variable graphs that show how art valuations change.",
-    tags: ["Python", "Data pipelines", "Data visualisation"],
+      "Python pipelines to collect, clean and structure auction data from 2002 onward, and interactive charts of price index, sales volume, artists and auction houses.",
+    tags: ["Python", "Streamlit", "Data pipelines", "Data visualisation"],
+    links: { code: "https://github.com/kanvas-ai/artindex" },
+    media: {
+      type: "image",
+      src: "assets/artindex-europe.webp",
+      alt: "The Kanvas.ai Europe art index dashboard: price index and volume charts and treemaps of sales by artist and auction house",
+      scroll: true,
+      credit: "Europe art index dashboard, Kanvas.ai. Hover to scroll, click to open full size.",
+    },
+  },
+
+  // ---------------- Building now ----------------
+  {
+    id: "our-game",
+    group: "now",
+    title: "Our game",
+    status: "active",
+    year: "2026–",
+    oneLiner: "A game built by two people: an artist and me, developing with AI coding assistants.",
+    problem: "How fast can a two-person team ship a playable game when one of them works with AI assistants?",
+    approach: "Small vertical slices, an AI-assisted workflow I document in a dev log, and early playtests.",
+    goal: "A playable build by mid-March 2027, tested by 10 players.",
+    tags: ["Game dev", "AI-assisted development"],
+    links: { writeup: "posts/how-i-build-a-game-with-ai.html" },
+  },
+  {
+    id: "engraving-preview",
+    group: "now",
+    title: "Engraving preview",
+    status: "planned",
+    year: "2027",
+    oneLiner: "Preview how an image looks engraved on wood, metal or leather, with different engraving methods.",
+    problem: "Inspired by my father's engraving tools: you can't see the result before you burn it in.",
+    goal: "A polished tool I use myself, and a live demo right here on this page.",
+    tags: ["Image processing", "Front end", "Interactive tool"],
     links: {},
   },
   {
-    id: "economy-optimiser",
-    title: "Game economy optimiser",
+    id: "corgi-focus",
+    group: "now",
+    title: "Corgi focus app",
     status: "planned",
     year: "2027",
-    oneLiner: "A simulation that finds a better long-term strategy than the obvious one.",
-    problem: "The default 'buy every upgrade you can afford' strategy is rarely the best one.",
-    approach: "Simulate the economy, then search for the strategy that ends with the most resources.",
-    goal: "Beat the default strategy by a measurable margin, and explain why.",
-    tags: ["Python", "Simulation", "Optimisation"],
+    oneLiner: "A Pomodoro timer with lofi music and site blocking, kept company by an animated corgi.",
+    goal: "A product other people actually use: 5–10 friends using it regularly.",
+    tags: ["Product", "Browser extension", "Animation"],
     links: {},
-    demo: "economy",
-    demoNote: "Early concept demo running in your browser.",
   },
   {
-    id: "doc-assistant",
-    title: "Document assistant with tests",
+    id: "ai-enemy",
+    group: "now",
+    title: "Local AI enemy",
     status: "planned",
     year: "2027",
-    oneLiner: "An LLM with retrieval over real documents, checked against a fixed test set.",
-    problem: "Answers from internal documents that people can actually trust.",
-    approach: "Retrieval plus an LLM, measured on 30–50 test questions instead of 'it seems to work'.",
-    goal: "A reported accuracy number and a list of the failure cases.",
-    tags: ["Python", "LLM", "Retrieval", "Evaluation"],
+    oneLiner: "A small arena game where a local language model controls an enemy that talks, taunts and reacts.",
+    problem: "Turning model output into reliable game actions, fast enough to feel live.",
+    goal: "Measured latency, and a test set that checks the enemy follows its rules.",
+    tags: ["LLM", "Prompting", "Evaluation", "Game AI"],
     links: {},
+  },
+
+  // ---------------- Game jams ----------------
+  {
+    id: "game-jams",
+    group: "games",
+    title: "Game jam games",
+    status: "shipped",
+    year: "Team projects",
+    oneLiner: "Small games made with teams under jam deadlines. Two of them are playable in your browser.",
+    games: [
+      { title: "Cawlector", blurb: "", url: "" }, // TODO: one-line description and itch.io link
+      { title: "Kretk", blurb: "", url: "" },     // TODO: one-line description and itch.io link
+    ],
+    tags: ["Rapid prototyping", "Teamwork", "Shipping to a deadline"],
+    links: { itch: "" }, // TODO: link to your itch.io collection
   },
 ];
 
@@ -161,7 +250,7 @@ const POSTS = [
 ];
 
 const ABOUT = [
-  "For three years I was a game systems engineer at Maru VR, building construction, creature AI and humanoid AI systems for the VR survival game Bootstrap Island. Before that I built combat and progression systems for Blastronaut at Perfoon Games, and Python data pipelines for the Estonian Art Index at Kanvas.ai.",
+  "For three years I was a game systems engineer at Maru VR, building construction, creature AI and humanoid AI systems for the VR survival game Bootstrap Island. Before that I built combat and progression systems for Blastronaut at Perfoon Games, and Python data pipelines and dashboards for the Art Index at Kanvas.ai.",
   "I graduated cum laude in computer science from the University of Tartu and I'm now studying data science at master's level. These days I build software with AI assistants: fast, tested, and aimed at problems people actually have.",
   "What I enjoy most is finding the solution that's clearly better than the default path, and then explaining it so other people get excited about it too.",
 ];

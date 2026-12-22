@@ -24,7 +24,9 @@ Copy one block in `PROJECTS` in `js/data.js`. Useful fields:
 - `media: { type: "youtube", id: "KSomvTkmJlU", start: 61, credit: "..." }` embeds a public YouTube video from a given second. Only the thumbnail loads until the visitor clicks play. Use this for footage owned by someone else (credit them), instead of downloading and re-uploading it.
 - `highlights: [["Label:", "what you did"], ...]` for a short bullet list
 - `links: { store, demo, code, writeup, video, site }`
-- `demo: "economy"` shows a live demo from `js/demos.js` when the card is opened
+- `demo: "name"` shows a live demo from `js/demos.js` when the card is opened
+- `group` puts the project under a heading in Work: `pro`, `data`, `now` or `games` (edit `GROUPS` to add more)
+- `games: [{ title, blurb, url }]` lists playable games with a "Play in browser" button
 - `result`: only a real, measured outcome
 
 ## Link a project directly

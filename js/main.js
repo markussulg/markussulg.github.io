@@ -28,7 +28,9 @@
     if (m && m.type === "video")
       return `<div class="media"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} autoplay muted loop playsinline></video></div>`;
     if (m && m.type === "image")
-      return `<div class="media"><img src="${esc(m.src)}" alt="${esc(m.alt || p.title)}" loading="lazy"></div>`;
+      // scroll: true shows a tall screenshot that scrolls on hover; click opens it full size.
+      return `<a class="media${m.scroll ? " scroll" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener">
+        <img src="${esc(m.src)}" alt="${esc(m.alt || p.title)}" loading="lazy"></a>`;
     return `<div class="media"><div class="ph"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg><span>Screenshot or clip coming soon</span></div></div>`;
   }
 
@@ -52,6 +54,15 @@
       .join("")}</ul>`;
   }
 
+  // Playable games list; a game without a url shows "Link coming soon".
+  function games(p) {
+    if (!p.games || !p.games.length) return "";
+    return `<ul class="games">${p.games
+      .map((g) => `<li><span><b>${esc(g.title)}</b>${g.blurb ? `<span class="g-blurb">${esc(g.blurb)}</span>` : ""}</span>
+        ${g.url ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">Play in browser</a>` : '<span class="soon">Link coming soon</span>'}</li>`)
+      .join("")}</ul>`;
+  }
+
   function credit(p) {
     return p.media && p.media.credit ? `<p class="credit">${esc(p.media.credit)}</p>` : "";
   }
@@ -65,6 +76,7 @@
       l.code && ["Code", l.code, true],
       l.video && ["Watch video", l.video, true],
       l.site && ["Website", l.site, true],
+      l.itch && ["More on itch.io", l.itch, true],
     ].filter(Boolean);
     if (!list.length) return "";
     return `<div class="actions">${list
@@ -85,6 +97,7 @@
       PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
       PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
       PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
+      PROFILE.itch && `<a href="${esc(PROFILE.itch)}" target="_blank" rel="noopener">itch.io</a>`,
       PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">CV (PDF)</a>`,
     ].filter(Boolean);
     $("introLinks").innerHTML = links.join("");
@@ -94,6 +107,7 @@
       ["Email", PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`],
       ["LinkedIn", PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">markussulg</a>`],
       ["GitHub", PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">markussulg</a>`],
+      ["itch.io", PROFILE.itch && `<a href="${esc(PROFILE.itch)}" target="_blank" rel="noopener">Games</a>`],
       ["CV", PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">Download PDF</a>`],
       ["Based in", esc(PROFILE.location)],
     ].filter(([, v]) => v);
@@ -135,31 +149,40 @@
     b.replaceWith(f);
   });
 
-  // ---------- Work grid ----------
-  function renderGrid() {
-    const list = PROJECTS.filter((p) => !p.featured).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
-    $("grid").innerHTML = list
-      .map((p) => {
-        const hasDemo = p.demo && window.DEMOS && DEMOS[p.demo];
-        const side = hasDemo || p.media;
-        return `<article class="card" id="${esc(p.id)}" data-s="${esc(p.status)}">
-          <button class="card-toggle" aria-expanded="false" aria-controls="d-${esc(p.id)}">
-            <span class="card-top"><span class="meta">${status(p.status)}${p.year ? `<span>${esc(p.year)}</span>` : ""}${hasDemo ? '<span class="badge-demo">Live demo</span>' : ""}</span>${PLUS}</span>
-            <h3>${esc(p.title)}</h3>
-            <p class="one">${esc(p.oneLiner)}</p>
-          </button>
-          <div class="detail${side ? "" : " no-side"}" id="d-${esc(p.id)}">
-            <div style="display:grid;gap:18px;align-content:start">
-              ${highlights(p)}
-              ${facts(p)}
-              ${tags(p)}
-              ${actions(p, false)}
-            </div>
-            ${hasDemo ? `<div class="demo" data-demo="${esc(p.demo)}">${p.demoNote ? `<p class="demo-note">${esc(p.demoNote)}</p>` : ""}</div>` : p.media ? media(p) : ""}
-          </div>
-        </article>`;
-      })
-      .join("");
+  // ---------- Work: one grid per group ----------
+  function card(p) {
+    const hasDemo = p.demo && window.DEMOS && DEMOS[p.demo];
+    const side = hasDemo || p.media;
+    return `<article class="card" id="${esc(p.id)}" data-s="${esc(p.status)}">
+      <button class="card-toggle" aria-expanded="false" aria-controls="d-${esc(p.id)}">
+        <span class="card-top"><span class="meta">${status(p.status)}${p.year ? `<span>${esc(p.year)}</span>` : ""}${hasDemo ? '<span class="badge-demo">Live demo</span>' : ""}${p.games ? '<span class="badge-demo">Playable</span>' : ""}</span>${PLUS}</span>
+        <h3>${esc(p.title)}</h3>
+        <p class="one">${esc(p.oneLiner)}</p>
+      </button>
+      <div class="detail${side ? "" : " no-side"}" id="d-${esc(p.id)}">
+        <div style="display:grid;gap:18px;align-content:start">
+          ${highlights(p)}
+          ${facts(p)}
+          ${games(p)}
+          ${tags(p)}
+          ${actions(p, false)}
+        </div>
+        ${hasDemo
+          ? `<div class="demo" data-demo="${esc(p.demo)}">${p.demoNote ? `<p class="demo-note">${esc(p.demoNote)}</p>` : ""}</div>`
+          : p.media ? `<div class="side-media">${media(p)}${credit(p)}</div>` : ""}
+      </div>
+    </article>`;
+  }
+
+  function renderGroups() {
+    $("groups").innerHTML = GROUPS.map((g) => {
+      const list = PROJECTS.filter((p) => !p.featured && p.group === g.id).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
+      if (!list.length) return "";
+      return `<div class="group" id="group-${esc(g.id)}">
+        <div class="group-head"><h3>${esc(g.title)}</h3>${g.hint ? `<p class="hint">${esc(g.hint)}</p>` : ""}</div>
+        <div class="grid">${list.map(card).join("")}</div>
+      </div>`;
+    }).join("");
   }
 
   function setOpen(card, open, scroll) {
@@ -180,7 +203,7 @@
     }
   }
 
-  $("grid").addEventListener("click", (e) => {
+  $("groups").addEventListener("click", (e) => {
     const t = e.target.closest(".card-toggle");
     if (!t) return;
     const card = t.closest(".card");
@@ -200,7 +223,7 @@
 
   renderProfile();
   renderSpotlight();
-  renderGrid();
+  renderGroups();
   renderPosts();
 
   // A link like yoursite/#doc-assistant opens that project: handy for job applications.
