@@ -146,46 +146,59 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .liz-spot { fill: #4f9a32; }
 .liz-leg { fill: none; stroke: #5aa63a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .liz-leg.back { stroke: #4a8c2e; }
-.crab-shell { fill: #ef6a43; }
-.crab-leg { fill: none; stroke: #c9502e; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-.crab-arm { fill: none; stroke: #d65a35; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
-.crab-arm.thin { stroke-width: 2; }
-.crab-rim { fill: none; stroke: #c24a28; stroke-width: 1.6; stroke-linecap: round; }
-.crab-shine { fill: none; stroke: #ffb59a; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
-.crab-spot { fill: #c24a28; }
+.crab-shell { fill: #8f2d21; }
+.crab-top { fill: #5c1b15; }
+.crab-rim { fill: none; stroke: #b84a33; stroke-width: 1.4; stroke-linecap: round; }
+.crab-bump { fill: #b3492f; }
+.crab-leg { fill: none; stroke: #c0482d; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.crab-foot { fill: none; stroke: #3a1511; stroke-width: 2.6; stroke-linecap: round; }
+.crab-joint { fill: #8f2d21; }
+.crab-arm { fill: none; stroke: #b03d27; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.crab-stalk { stroke: #8f2d21; stroke-width: 2; stroke-linecap: round; }
+.crab-palm { fill: #a93624; }
+.crab-pincer { fill: #5a1f18; stroke: #2e110d; stroke-width: .8; }
+.crab-shine { fill: none; stroke: #e0785a; stroke-width: 1.4; stroke-linecap: round; opacity: .8; }
+.jams .c-shadow { fill: rgb(0 0 0 / .45); }
 .critter svg g { transform-box: fill-box; }
 .lizard .tail { transform-box: view-box; transform-origin: 33px 23.5px; }
 .lizard .tail-tip { transform-box: view-box; transform-origin: 16.3px 23.8px; }
 .lizard .tail { animation: sway 1.6s ease-in-out infinite alternate; }
 .lizard .tail-tip { animation: swayTip 1.6s ease-in-out infinite alternate; animation-delay: -.4s; }
-.lizard.walking .tail, .lizard.walking .tail-tip { animation-duration: .34s; }
+.lizard.walking .tail { animation: swayWalk .34s ease-in-out infinite alternate; }
+.lizard.walking .tail-tip { animation: swayWalkTip .34s ease-in-out infinite alternate; animation-delay: -.1s; }
 .lizard.walking.scared .tail, .lizard.walking.scared .tail-tip { animation-duration: .16s; }
+@keyframes swayWalk { from { transform: rotate(2deg); } to { transform: rotate(7deg); } }
+@keyframes swayWalkTip { from { transform: rotate(-2deg); } to { transform: rotate(9deg); } }
 .lizard .liz-leg { transform-box: fill-box; transform-origin: 30% 0; }
 .lizard.walking .pair-a { animation: legswing .34s ease-in-out infinite alternate; }
 .lizard.walking .pair-b { animation: legswing .34s ease-in-out infinite alternate-reverse; }
-.lizard.walking .body { animation: bob .17s ease-in-out infinite alternate; }
+.lizard.walking .bobber { animation: bob .17s ease-in-out infinite alternate; }
 .lizard.walking.scared .pair-a, .lizard.walking.scared .pair-b { animation-duration: .16s; }
-.lizard.walking.scared .body { animation-duration: .08s; }
+.lizard.walking.scared .bobber { animation-duration: .085s; }
 @keyframes legswing { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
-.crab .crab-leg, .crab .finger, .crab .claw { transform-box: view-box; }
+.crab .crab-legset, .crab .finger, .crab .claw { transform-box: view-box; }
 /* set-a = left 1, 3 + right 2, 4; set-b = the other four. The two sets alternate. */
 .crab.walking .set-a { animation: stepL .3s ease-in-out infinite alternate; }
 .crab.walking .set-b { animation: stepL .3s ease-in-out infinite alternate-reverse; }
 .crab.walking .leg-r { animation-name: stepR !important; }
-.crab.walking.scared .crab-leg { animation-duration: .15s !important; }
-.crab.walking .body, .crab.walking .claw { animation: shuffle .3s ease-in-out infinite alternate; }
-.crab .claw-l .finger { animation: pinchL 1.8s ease-in-out infinite; }
-.crab .claw-r .finger { animation: pinchR 1.8s ease-in-out infinite; animation-delay: -.6s; }
-.crab.hop .finger, .crab.scared .finger { animation-duration: .35s; }
-.crab.scared .claw-l { animation: waveL .3s ease-in-out infinite alternate; }
-.crab.scared .claw-r { animation: waveR .3s ease-in-out infinite alternate; }
-@keyframes stepL { from { transform: rotate(-12deg); } to { transform: rotate(7deg); } }
-@keyframes stepR { from { transform: rotate(12deg); } to { transform: rotate(-7deg); } }
+.crab.walking.scared .crab-legset { animation-duration: .15s !important; }
+.crab.walking .body { animation: shuffle .3s ease-in-out infinite alternate; }
+/* Pincers: the upper finger opens, then snaps shut onto the lower one. */
+.crab .claw-l .finger { animation: pinchL 2.2s ease-in infinite; }
+.crab .claw-r .finger { animation: pinchR 2.2s ease-in infinite; animation-delay: -.9s; }
+.crab.hop .finger, .crab.scared .finger { animation-duration: .45s; }
+/* Arms pump up and down out of step with each other while it moves. */
+.crab.walking .claw-l { animation: armL .5s ease-in-out infinite alternate; }
+.crab.walking .claw-r { animation: armR .5s ease-in-out infinite alternate; animation-delay: -.25s; }
+.crab.walking.scared .claw-l { animation-duration: .26s; }
+.crab.walking.scared .claw-r { animation-duration: .26s; animation-delay: -.13s; }
+@keyframes stepL { from { transform: rotate(-11deg); } to { transform: rotate(7deg); } }
+@keyframes stepR { from { transform: rotate(11deg); } to { transform: rotate(-7deg); } }
 @keyframes shuffle { from { transform: translate(-.6px, 0); } to { transform: translate(.6px, -1px); } }
-@keyframes pinchL { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(22deg); } 88% { transform: rotate(-4deg); } }
-@keyframes pinchR { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(-22deg); } 88% { transform: rotate(4deg); } }
-@keyframes waveL { from { transform: rotate(4deg); } to { transform: rotate(-14deg); } }
-@keyframes waveR { from { transform: rotate(-4deg); } to { transform: rotate(14deg); } }
+@keyframes pinchL { 0%, 50% { transform: rotate(0); } 75% { transform: rotate(28deg); } 85%, 100% { transform: rotate(0); } }
+@keyframes pinchR { 0%, 50% { transform: rotate(0); } 75% { transform: rotate(-28deg); } 85%, 100% { transform: rotate(0); } }
+@keyframes armL { from { transform: rotate(6deg); } to { transform: rotate(-16deg); } }
+@keyframes armR { from { transform: rotate(-6deg); } to { transform: rotate(16deg); } }
 .critter.hop svg { animation: hop .5s cubic-bezier(.3, .7, .4, 1.4); }
 @keyframes bob { to { transform: translateY(-1.5px); } }
 @keyframes step { to { transform: translateY(-2.5px); } }

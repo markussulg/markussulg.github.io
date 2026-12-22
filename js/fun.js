@@ -28,8 +28,8 @@
     if (!back) el.classList.add("on");
   }
 
-  const spots = [[0, 8, -8], [62, 0, 6], [80, 30, -4], [78, 62, 5], [62, 86, 7], [-2, 84, 5], [-8, 58, -6], [-6, 32, 4]];
-  const colors = ["peach", "mint", "sky", "lilac", "butter", "rose", "mint", "peach"];
+  const spots = [[0, 6, -8], [60, -2, 6], [80, 24, -4], [82, 54, 5], [62, 86, 7], [26, 94, -3], [-6, 80, 5], [-10, 52, -6], [-6, 28, 4]];
+  const colors = ["sky", "mint", "lilac", "peach", "butter", "rose", "sky", "peach", "mint"];
   (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
     const st = typeof raw === "string" ? { text: raw } : raw;
     const el = document.createElement("button");
@@ -79,6 +79,7 @@
   const LIZARD = `
     <svg viewBox="0 0 92 40" width="124" height="54">
       <ellipse cx="48" cy="36" rx="26" ry="2.5" class="c-shadow"/>
+      <g class="bobber">
       <g class="tail">
         <path d="M33 20.5 Q24 21 16 22.4 L16 25.2 Q24 26.2 33 26.5 Z" class="liz-skin"/>
         <g class="tail-tip"><path d="M16.6 22.4 Q9 23.4 2 25.6 Q9 25.6 16.6 25.2 Z" class="liz-skin"/></g>
@@ -94,50 +95,60 @@
         <circle cx="70" cy="18" r="1.9" class="c-eye pupil" data-cx="70" data-cy="18"/><circle cx="70.6" cy="17.4" r=".6" class="c-shine"/>
         <path d="M71 22.5 q3 .6 5-.6" class="c-mouth"/>
       </g>
+      </g>
     </svg>`;
 
-  // The crab is drawn from one side and mirrored, so both halves always match.
-  // Every moving part pivots on its real joint (transform-origin in SVG units).
+  // A maroon land crab, like the one at 0:42 in the Bootstrap Island trailer.
+  // Drawn from the left side and mirrored. Every moving part pivots on its real joint
+  // (transform-origin in SVG units). The right claw is a bit smaller, like a real crab's.
   const CRAB = (() => {
-    const W = 84, m = (x) => W - x;
+    const W = 100, m = (x) => W - x;
     const P = (x, mir) => (mir ? m(x) : x);
     const pts = (arr, mir) => arr.map(([x, y]) => `${P(x, mir)},${y}`).join(" ");
-    const legs = [                                   // hip, knee, foot (left side)
-      [[27, 34], [16, 28], [8, 38]],
-      [[26, 38], [14, 36], [8, 47]],
-      [[28, 42], [18, 44], [13, 53]],
-      [[31, 45], [24, 49], [21, 57]],
+    const legs = [                                   // hip, knee, ankle, foot (left side)
+      [[33, 31], [21, 25], [12, 31], [8, 39]],
+      [[32, 35], [19, 32], [10, 39], [8, 48]],
+      [[33, 39], [22, 40], [15, 47], [14, 55]],
+      [[36, 42], [29, 46], [25, 53], [25, 60]],
     ];
     // Alternating gait: left 1 and 3 move with right 2 and 4, then the other four.
-    const leg = (l, i, mir) =>
-      `<polyline points="${pts(l, mir)}" class="crab-leg ${mir ? "leg-r" : "leg-l"} ${(i + (mir ? 1 : 0)) % 2 ? "set-b" : "set-a"}" style="transform-origin:${P(l[0][0], mir)}px ${l[0][1]}px"/>`;
-    const claw = (mir) => {
-      const X = (x) => P(x, mir), f = mir ? -1 : 1;
-      return `<g class="claw ${mir ? "claw-r" : "claw-l"}" style="transform-origin:${X(28)}px 29px">
-        <polyline points="${pts([[28, 29], [19, 24], [14, 17]], mir)}" class="crab-arm"/>
-        <path d="M${X(4)} 10 q${-4 * f} -6 ${-1 * f} -10 q${3 * f} 3 ${5 * f} 8z" class="crab-shell"/>
-        <path d="M${X(10)} 6 q0 -6 ${5 * f} -7 q${1 * f} 4 ${-2 * f} 8z" class="crab-shell finger" style="transform-origin:${X(11)}px 6px"/>
-        <path d="M${X(14)} 18 q${-9 * f} 1 ${-10 * f} -6 q0 -6 ${7 * f} -7 q${6 * f} 0 ${7 * f} 6 q${1 * f} 5 ${-4 * f} 7z" class="crab-shell"/>
-        <path d="M${X(7)} 9 q${3 * f} -3 ${7 * f} -1" class="crab-shine"/>
-        <circle cx="${X(10)}" cy="13" r="1.2" class="crab-spot"/>
+    const leg = (l, i, mir) => {
+      const set = (i + (mir ? 1 : 0)) % 2 ? "set-b" : "set-a";
+      return `<g class="crab-legset ${mir ? "leg-r" : "leg-l"} ${set}" style="transform-origin:${P(l[0][0], mir)}px ${l[0][1]}px">
+        <polyline points="${pts(l.slice(0, 3), mir)}" class="crab-leg"/>
+        <polyline points="${pts(l.slice(2), mir)}" class="crab-foot"/>
+        <circle cx="${P(l[1][0], mir)}" cy="${l[1][1]}" r="1.6" class="crab-joint"/>
       </g>`;
     };
+    const claw = (mir) => {
+      const X = (x) => P(x, mir), f = mir ? -1 : 1;
+      const size = mir ? `transform="translate(${X(34)} 27) scale(.84) translate(${-X(34)} -27)"` : "";
+      return `<g class="claw ${mir ? "claw-r" : "claw-l"}" style="transform-origin:${X(34)}px 27px"><g ${size}>
+        <polyline points="${pts([[34, 27], [24, 21], [19, 14]], mir)}" class="crab-arm"/>
+        <circle cx="${X(24)}" cy="21" r="2" class="crab-joint"/>
+        <!-- Two curved fingers with a gap between them; their tips meet when the claw is shut. -->
+        <path d="M${X(7)} 6 C${X(3.5)} -1 ${X(5.5)} -6.5 ${X(10.5)} -8.5 C${X(9)} -4.5 ${X(9.3)} 0 ${X(11.5)} 5 Z" class="crab-pincer"/>
+        <path d="M${X(20.5)} 5 C${X(22.5)} -1.5 ${X(18.5)} -7.5 ${X(11.8)} -8.6 C${X(15)} -4.5 ${X(16.2)} 0 ${X(15)} 5.5 Z" class="crab-pincer finger" style="transform-origin:${X(18.5)}px 5px"/>
+        <path d="M${X(23)} 15 q0 -11 ${-10 * f} -11 q${-9 * f} 0 ${-9 * f} 8 q${1 * f} 7 ${10 * f} 7z" class="crab-palm"/>
+        <path d="M${X(9)} 8 q${3 * f} -3 ${8 * f} -2" class="crab-shine"/>
+      </g></g>`;
+    };
     return `
-    <svg viewBox="0 -4 ${W} 64" width="96" height="73">
-      <ellipse cx="42" cy="58" rx="26" ry="2.5" class="c-shadow"/>
+    <svg viewBox="0 -10 ${W} 74" width="104" height="77">
+      <ellipse cx="50" cy="61" rx="32" ry="3.4" class="c-shadow"/>
       <g class="legs">${legs.map((l, i) => leg(l, i, false) + leg(l, i, true)).join("")}</g>
       ${claw(false)}${claw(true)}
       <g class="body">
-        <line x1="37" y1="25" x2="35" y2="14" class="crab-arm thin"/><line x1="47" y1="25" x2="49" y2="14" class="crab-arm thin"/>
-        <circle cx="35" cy="12" r="3.8" class="c-eyewhite"/><circle cx="49" cy="12" r="3.8" class="c-eyewhite"/>
-        <circle cx="35" cy="12" r="1.9" class="c-eye pupil" data-cx="35" data-cy="12"/>
-        <circle cx="49" cy="12" r="1.9" class="c-eye pupil" data-cx="49" data-cy="12"/>
-        <path d="M22 36 q0-14 20-14 q20 0 20 14 q-2 9-20 10 q-18-1-20-10z" class="crab-shell"/>
-        <path d="M24 37 q18 9 36 0" class="crab-rim"/>
-        <path d="M30 28 q12-5 24 0" class="crab-shine"/>
-        <circle cx="33" cy="33" r="1.6" class="crab-spot"/><circle cx="51" cy="33" r="1.6" class="crab-spot"/>
-        <circle cx="42" cy="30" r="1.3" class="crab-spot"/><circle cx="38" cy="36" r="1" class="crab-spot"/><circle cx="46" cy="36" r="1" class="crab-spot"/>
-        <path d="M38 39 q4 3 8 0" class="c-mouth"/>
+        <line x1="45" y1="21" x2="43" y2="12" class="crab-stalk"/><line x1="55" y1="21" x2="57" y2="12" class="crab-stalk"/>
+        <circle cx="43" cy="10" r="3.4" class="c-eyewhite"/><circle cx="57" cy="10" r="3.4" class="c-eyewhite"/>
+        <circle cx="43" cy="10" r="1.8" class="c-eye pupil" data-cx="43" data-cy="10"/>
+        <circle cx="57" cy="10" r="1.8" class="c-eye pupil" data-cx="57" data-cy="10"/>
+        <path d="M29 31 q2-13 21-14 q19 1 21 14 q-1 11-21 13 q-20-2-21-13z" class="crab-shell"/>
+        <path d="M32 28 q4-9 18-9.5 q14 .5 18 9.5 q-18-4.5-36 0z" class="crab-top"/>
+        <path d="M31 34 q19 9 38 0" class="crab-rim"/>
+        <circle cx="40" cy="28" r="1.3" class="crab-bump"/><circle cx="60" cy="28" r="1.3" class="crab-bump"/>
+        <circle cx="50" cy="25" r="1.1" class="crab-bump"/><circle cx="45" cy="32" r="1" class="crab-bump"/><circle cx="55" cy="32" r="1" class="crab-bump"/>
+        <path d="M45 38 q5 2.5 10 0" class="c-mouth"/>
       </g>
     </svg>`;
   })();
@@ -207,15 +218,11 @@
       x = Math.max(0, Math.min(w, x + dir * v));
       if (state === "wander" && (x <= 0 || x >= w)) target = Math.random() * w;
       // Eyes follow the cursor when it's close, otherwise look where the critter is going.
-      // The lizard's drawing is mirrored when it faces left, so cursor directions are flipped
-      // into its own frame; "ahead" is always +x in that frame.
-      const near = dist < 360, k = opts.sideways ? 1 : dir;
-      const lx = near ? (dx / Math.max(dist, 1)) * k : (opts.sideways ? 0 : 1);
-      const ly = near ? ((mouseY - cy) / Math.max(dist, 1)) : 0;
-      pupils.forEach((p) => {
-        p.setAttribute("cx", +p.dataset.cx + lx * (opts.look || 1));
-        p.setAttribute("cy", +p.dataset.cy + ly * (opts.look || 1));
-      });
+      // Eyes look where the critter is heading (the lizard's drawing is already mirrored,
+      // so "ahead" is always +x for it; the crab looks left or right as it scuttles).
+      const moving = v > 0.3;
+      const lx = opts.sideways ? (moving ? dir : 0) : (moving ? 1 : 0.4);
+      pupils.forEach((p) => p.setAttribute("cx", +p.dataset.cx + lx * (opts.look || 1)));
       el.classList.toggle("scared", state !== "wander");
       el.classList.toggle("walking", v > 0.3);
       place();
@@ -231,7 +238,7 @@
     "No game engine here. Just plain JavaScript and a lot of courage.",
   ], { cls: "lizard", label: "A small lizard", speed: 1.3, fleeSpeed: 6, look: 0.7 });
 
-  critter("crabTrack", CRAB, 96, [
+  critter("crabTrack", CRAB, 104, [
     "I'm the game jam crab. I walk sideways, like every jam schedule.",
     "A theme, a deadline, a team, a game. Repeat.",
     "Markus didn't make the first crab, but he taught it new tricks.",

@@ -17,17 +17,19 @@ const PROFILE = {
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
   // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
   stickers: [
-    // Technical skills first; the photo can be a picture of the work itself.
+    // Technical skills first; the photo can show the work itself.
     { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing a VR build" },
-    { text: "Game AI", photo: "", caption: "" },
-    { text: "Unreal · C++", photo: "", caption: "" },
-    { text: "Machine learning", photo: "assets/images/stickers/ml-forest.webp", caption: "Forest type predictions for all of Estonia" },
-    { text: "Systems design", photo: "assets/images/stickers/systems-blastronaut.webp", caption: "Automation building in Blastronaut" },
+    { text: "Creature AI", photo: "assets/images/stickers/dog.webp", caption: "Field research on a real creature" },
+    { text: "Unreal · Unity · Godot", photo: "", caption: "" },
+    { text: "Systems design", photo: "assets/images/stickers/systems-thinking.webp", caption: "Thinking in systems" },
+    { text: "Python · ML", photo: "assets/images/stickers/ml-forest.webp", caption: "Forest type predictions for all of Estonia" },
+    { text: "AI-assisted dev", photo: "assets/images/stickers/ai-friends.webp", caption: "Me and my AI teammates" },
     { text: "Game jams since 2019", photo: "assets/images/stickers/first-game-event.webp", caption: "My first game event, 2019" },
     // A little personality
-    { text: "Folk dancer", photo: "assets/images/stickers/folk.webp", caption: "In my folk costume" },
-    { text: "Traveller", photo: "assets/images/stickers/hungary.webp", caption: "In Hungary" },
+    { text: "Folklore", photo: "assets/images/stickers/folk.webp", caption: "In my Estonian folk costume" },
+    { text: "Competitive", photo: "assets/images/stickers/marathon.webp", caption: "Tallinn Marathon finish line" },
   ],
+
 
   // Contact section. Empty values are hidden.
   contactText:
