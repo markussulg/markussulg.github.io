@@ -29,8 +29,8 @@
   }
 
   // Positions around the photo (% of the stage) and tilt. The bottom centre stays free for the caption.
-  const spots = [[-4, 4, -8], [34, -6, 4], [70, 4, 6], [84, 30, -4], [84, 56, 5], [72, 82, 7], [-14, 30, 4], [-14, 56, -6], [-6, 82, 5]];
-  const colors = ["sky", "mint", "lilac", "peach", "butter", "rose", "sky", "peach", "mint"];
+  const spots = [[-6, 2, -8], [24, -7, 4], [54, -7, -3], [80, 4, 6], [86, 30, -4], [86, 56, 5], [74, 82, 7], [-16, 30, 4], [-16, 56, -6], [-8, 82, 5]];
+  const colors = ["sky", "mint", "lilac", "peach", "butter", "rose", "sky", "lilac", "peach", "mint"];
   (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
     const st = typeof raw === "string" ? { text: raw } : raw;
     const el = document.createElement("button");
@@ -99,14 +99,14 @@
             <path d="M22 22.1 l-1.4 .8 l1.4 .7 M16 22.6 l-1.2 .6 l1.2 .5" class="liz-band"/>
           </g>
         </g>
-        <path d="M46 22.3 Q50 17.4 62 17.2 Q72 17.2 78 19.6 L78 25.2 Q70 27.6 60 27.2 Q50 27 46 22.3 Z" class="liz-skin"/>
-        <path d="M50 25.4 Q60 27.6 74 25.4" class="liz-belly"/>
-        <path d="M49 19.6 Q61 15.6 77 18.6" class="liz-stripe"/>
-        <path d="M54 18.4 l1.6 2 M60 17.6 l1.6 2.2 M66 17.8 l1.6 2.2 M72 18.6 l1.4 2" class="liz-band"/>
-        <path d="M76 19.2 Q84 16.6 91.5 20.4 Q92.6 21.6 90.6 22.4 Q84 24.4 76 25 Z" class="liz-skin"/>
+        <path d="M45 22.4 Q49 15.6 62 15.4 Q73 15.6 79 18.8 L79 26 Q71 29.2 60 28.8 Q49 28.4 45 22.4 Z" class="liz-skin"/>
+        <path d="M49 26 Q60 29 75 26.2" class="liz-belly"/>
+        <path d="M50 18.6 Q62 14.8 77 17.8" class="liz-stripe"/>
+        <circle cx="56" cy="20.6" r=".9" class="liz-dot"/><circle cx="63" cy="19.6" r="1" class="liz-dot"/><circle cx="70" cy="20.4" r=".9" class="liz-dot"/>
+        <path d="M76 18.6 Q85 15.6 92.6 20 Q93.8 21.6 91.6 22.6 Q85 25 76 25.8 Z" class="liz-skin"/>
         <path d="M80 18.6 Q85 17.6 89 19.6" class="liz-stripe thin"/>
-        <circle cx="84.2" cy="20.4" r="1.45" class="c-eye pupil" data-cx="84.2" data-cy="20.4"/>
-        <circle cx="84.7" cy="19.9" r=".45" class="c-shine"/>
+        <circle cx="84.6" cy="20" r="1.6" class="c-eye pupil" data-cx="84.6" data-cy="20"/>
+        <circle cx="85.1" cy="19.4" r=".5" class="c-shine"/>
         <path d="M86 22.6 q2.6 .5 4.6-.3" class="c-mouth thin"/>
         ${leg(72, 24, 76, 28.5, 74, 33, "near pair-a")}${leg(57, 24, 53, 28.5, 50, 33, "near pair-b")}
       </g>

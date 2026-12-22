@@ -112,17 +112,36 @@ robot(im, .8, .64, 1.0, (246, 205, 186), 'claude', 1)
 robot(im, .76, .2, .78, (196, 236, 220), 'chatgpt', -1)
 save(im, 'ai-friends.webp')
 
-# Engines: a "deciding" moment with Unreal, Unity and Godot robots over my head (placeholder photo)
-im = sq(op(HUNGARY), .5, .62)
-robot(im, .22, .2, .72, (225, 225, 225), 'unreal', -1)
-robot(im, .5, .13, .72, (240, 240, 240), 'unity', 1)
-robot(im, .78, .2, .72, (196, 220, 240), 'godot', 1)
+# Engines: a deciding moment, with the Unreal, Unity and Godot logos in circles where I'm looking
+im = sq(op('PXL_20260730_101636866.MP.jpg'), .5, .36)
 d = ImageDraw.Draw(im)
-try: f = ImageFont.truetype('arialbd.ttf', W(.07))
-except OSError: f = ImageFont.load_default()
-for x, y in [(.4, .4), (.6, .38)]:
-    d.text((W(x), W(y)), '?', font=f, fill=(255, 255, 255), stroke_width=W(.006), stroke_fill=O, anchor='mm')
+for (x, y, r, logo) in [(.16, .17, .1, 'unreal'), (.4, .1, .1, 'unity'), (.2, .42, .1, 'godot')]:
+    d.ellipse([W(x - r - .008), W(y - r - .008), W(x + r + .008), W(y + r + .008)], fill=O)
+    d.ellipse([W(x - r), W(y - r), W(x + r), W(y + r)], fill=(255, 255, 255))
+    lg = LOGOS[logo]().resize((W(r * 1.4), W(r * 1.4)), Image.LANCZOS)
+    im.paste(lg, (W(x) - lg.width // 2, W(y) - lg.height // 2), lg)
+    d = ImageDraw.Draw(im)
+for (x, y, r) in [(.5, .3, .012), (.44, .24, .018)]:   # little dots from my eyes to the choices
+    d.ellipse([W(x - r), W(y - r), W(x + r), W(y + r)], fill='white', outline=O, width=W(.004))
 save(im, 'engines.webp')
+
+# Startups: me with the Digit banner
+im = Image.open(src + '55583342387_a7bf631e43_o.jpg').convert('RGB'); w, h = im.size
+side = int(.4 * w); left = int(.27 * w); top = int(.07 * h)
+save(im.crop((left, top, left + side, top + side)).resize((S, S), Image.LANCZOS), 'startups-digit.webp')
+
+# Python · ML: the bog walk, with the forest model's accuracy map pinned on top
+im = sq(op('IMG_0649.JPG'), .5, .55)
+card = Image.open(ROOT + '/assets/source/accuracy_map_2022_cv_slide.png').convert('RGB')
+cw = W(.44); card = card.resize((cw, int(cw * card.height / card.width)), Image.LANCZOS)
+pad = W(.014)
+framed = Image.new('RGBA', (card.width + 2 * pad, card.height + 2 * pad), (255, 255, 255, 255)); framed.paste(card, (pad, pad))
+ImageDraw.Draw(framed).rectangle([0, 0, framed.width - 1, framed.height - 1], outline=O, width=W(.004))
+framed = framed.rotate(-4, expand=True, resample=Image.BICUBIC)
+shadow = Image.new('RGBA', framed.size, (0, 0, 0, 0)); shadow.paste((0, 0, 0, 90), (0, 0), framed.split()[3])
+im = im.convert('RGBA'); x0, y0 = W(.52), W(.035)
+im.alpha_composite(shadow, (x0 + W(.012), y0 + W(.014))); im.alpha_composite(framed, (x0, y0))
+save(im.convert('RGB'), 'python-forest.webp')
 
 # Systems design: thought bubble coming out of my head
 im = sq(op('IMG_4521.HEIC.heif'), .5, .56)
