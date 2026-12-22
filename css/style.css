@@ -147,7 +147,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .liz-leg { fill: none; stroke: #5aa63a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .liz-leg.back { stroke: #4a8c2e; }
 .crab-shell { fill: #ef6a43; }
-.crab-leg { fill: none; stroke: #c9502e; stroke-width: 2.6; stroke-linecap: round; }
+.crab-leg { fill: none; stroke: #c9502e; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.crab-arm { fill: none; stroke: #d65a35; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.crab-arm.thin { stroke-width: 2; }
+.crab-rim { fill: none; stroke: #c24a28; stroke-width: 1.6; stroke-linecap: round; }
+.crab-shine { fill: none; stroke: #ffb59a; stroke-width: 1.6; stroke-linecap: round; opacity: .8; }
+.crab-spot { fill: #c24a28; }
 .critter svg g { transform-box: fill-box; }
 .lizard .tail { transform-origin: 100% 50%; }
 .lizard.walking .tail { animation: sway .3s ease-in-out infinite alternate; }
@@ -158,17 +163,27 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .lizard.walking.scared .pair-a, .lizard.walking.scared .pair-b { animation-duration: .16s; }
 .lizard.walking.scared .tail, .lizard.walking.scared .body { animation-duration: .08s; }
 @keyframes legswing { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+.crab .crab-leg, .crab .finger, .crab .claw { transform-box: fill-box; }
 .crab .claw-l { transform-origin: 100% 100%; }
 .crab .claw-r { transform-origin: 0 100%; }
-.crab.walking .legs-a { animation: step .18s linear infinite alternate; }
-.crab.walking .claw-l, .crab.hop .claw-l { animation: snapL .3s ease-in-out infinite alternate; }
-.crab.walking .claw-r, .crab.hop .claw-r { animation: snapR .3s ease-in-out infinite alternate; }
+.crab .set-a, .crab .set-b { transform-origin: 90% 10%; }
+.crab .claw-l .finger { transform-origin: 0% 100%; }
+.crab .claw-r .finger { transform-origin: 100% 100%; }
+.crab.walking .set-a { animation: scuttle .16s ease-in-out infinite alternate; }
+.crab.walking .set-b { animation: scuttle .16s ease-in-out infinite alternate-reverse; }
+.crab.walking .body { animation: bob .16s ease-in-out infinite alternate; }
+.crab.walking .claw-l .finger, .crab.hop .claw-l .finger { animation: pinchL .22s ease-in-out infinite alternate; }
+.crab.walking .claw-r .finger, .crab.hop .claw-r .finger { animation: pinchR .22s ease-in-out infinite alternate; }
+.crab.scared .claw-l { animation: wave .3s ease-in-out infinite alternate; }
+.crab.scared .claw-r { animation: wave .3s ease-in-out infinite alternate-reverse; }
+@keyframes scuttle { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(-1.5px); } }
+@keyframes pinchL { to { transform: rotate(-24deg); } }
+@keyframes pinchR { to { transform: rotate(24deg); } }
+@keyframes wave { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
 .critter.hop svg { animation: hop .5s cubic-bezier(.3, .7, .4, 1.4); }
 @keyframes bob { to { transform: translateY(-1.5px); } }
 @keyframes step { to { transform: translateY(-2.5px); } }
 @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-@keyframes snapL { to { transform: rotate(-14deg); } }
-@keyframes snapR { to { transform: rotate(14deg); } }
 @keyframes hop { 40% { transform: translateY(-24px) rotate(-6deg); } 100% { transform: none; } }
 .bubble {
   position: absolute; bottom: 10px; width: 250px; padding: 10px 14px; border-radius: 14px 14px 14px 4px;

@@ -10,22 +10,25 @@ const PROFILE = {
   location: "Tartu, Estonia",
   photo: "assets/images/markus.webp",
   hello: "Hi, I'm Markus 👋",
-  headline: "I create unique experiences.",
+  headline: "I make software feel alive.",
   // Smaller line under the headline.
-  dream: "Still following my childhood dream of becoming an inventor.",
+  dream: "Kid me wanted to be an inventor. I'm getting there.",
   sub: "Game systems engineer from Tartu. Three years bringing a VR island to life. Now building my own games and tools.",
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
   // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
   stickers: [
-    { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing in VR" },
-    { text: "Folk dancer", photo: "assets/images/stickers/folk.webp", caption: "In my folk costume" },
-    { text: "Runner", photo: "assets/images/stickers/marathon.webp", caption: "Tallinn Marathon finish line" },
-    { text: "Bog walks", photo: "assets/images/stickers/bog.webp", caption: "Out on a bog boardwalk" },
-    { text: "Traveller", photo: "assets/images/stickers/hungary.webp", caption: "In Hungary" },
-    { text: "Dog friend", photo: "assets/images/stickers/dog.webp", caption: "With a very good dog" },
+    // Technical skills first; the photo can be a picture of the work itself.
+    { text: "VR systems", photo: "assets/images/stickers/vr.webp", caption: "Testing a VR build" },
     { text: "Game AI", photo: "", caption: "" },
-    { text: "Inventor", photo: "", caption: "" },
+    { text: "Unreal · C++", photo: "", caption: "" },
+    { text: "Machine learning", photo: "assets/images/stickers/ml-forest.webp", caption: "Forest type predictions for all of Estonia" },
+    { text: "Systems design", photo: "assets/images/stickers/systems-blastronaut.webp", caption: "Automation building in Blastronaut" },
+    { text: "Game jams since 2019", photo: "assets/images/stickers/first-game-event.webp", caption: "My first game event, 2019" },
+    // A little personality
+    { text: "Folk dancer", photo: "assets/images/stickers/folk.webp", caption: "In my folk costume" },
+    { text: "Traveller", photo: "assets/images/stickers/hungary.webp", caption: "In Hungary" },
   ],
+
   // Contact section. Empty values are hidden.
   contactText:
     "Want to make something together, talk about a role, or just say hi? I'm happiest with a real conversation, so message me.",
