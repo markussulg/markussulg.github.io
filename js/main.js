@@ -26,7 +26,8 @@
       </div>`;
     }
     if (m && m.type === "video")
-      return `<div class="media"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} autoplay muted loop playsinline></video></div>`;
+      // preload="none": the clip only downloads when its card is opened (see setOpen)
+      return `<div class="media"><video src="${esc(m.src)}" ${m.poster ? `poster="${esc(m.poster)}"` : ""} preload="none" muted loop playsinline></video></div>`;
     if (m && m.type === "image")
       // scroll: true shows a tall screenshot that scrolls on hover; click opens it full size.
       return `<a class="media${m.scroll ? " scroll" : ""}" href="${esc(m.src)}" target="_blank" rel="noopener">
@@ -207,7 +208,7 @@
       <button class="card-toggle" aria-expanded="false" aria-controls="d-${esc(p.id)}">
         ${cover(p)}
         <span class="card-top"><span class="meta">${status(p.status)}${p.year ? `<span>${esc(p.year)}</span>` : ""}${hasDemo ? '<span class="badge-demo">Live demo</span>' : ""}${p.games ? '<span class="badge-demo">Playable</span>' : ""}</span>${PLUS}</span>
-        <h3>${esc(p.title)}</h3>
+        <h4>${esc(p.title)}</h4>
         <p class="one">${esc(p.oneLiner)}</p>
       </button>
       <div class="detail${side ? "" : " no-side"}" id="d-${esc(p.id)}">
@@ -251,9 +252,13 @@
         slot.dataset.ready = "1";
         DEMOS[slot.dataset.demo](slot);
       }
+      card.querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
       history.replaceState(null, "", `#${card.id}`);
       if (scroll) requestAnimationFrame(() => card.scrollIntoView({ behavior: "smooth", block: "start" }));
-    } else if (location.hash === `#${card.id}`) {
+    } else {
+      card.querySelectorAll("video").forEach((v) => v.pause());
+    }
+    if (!open && location.hash === `#${card.id}`) {
       history.replaceState(null, "", location.pathname + location.search);
     }
   }
@@ -293,7 +298,14 @@
 
   // ---------- Writing ----------
   function renderPosts() {
-    $("posts").innerHTML = POSTS.map(
+    const local = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+    const posts = POSTS.filter((p) => !p.draft || local);
+    if (!posts.length) {
+      $("writing").remove();
+      document.querySelector('nav a[href="#writing"]')?.remove();
+      return;
+    }
+    $("posts").innerHTML = posts.map(
       (p) => `<li><a href="${esc(p.url)}">
         <span class="p-date">${esc(p.date)}</span>
         <span><span class="p-title">${esc(p.title)}</span><span class="p-sum">${esc(p.summary)}</span></span>

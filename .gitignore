@@ -12,3 +12,6 @@ js/notes.js
 
 # Original, full-size source files (photos, raw video, zips). The site uses smaller web copies.
 assets/source/
+
+# Private career context for agents
+private/
