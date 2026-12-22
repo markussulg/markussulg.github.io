@@ -6,3 +6,6 @@ desktop.ini
 # Editors
 .vscode/
 .idea/
+
+# Private notes on the portfolio (shown only on localhost)
+js/notes.js

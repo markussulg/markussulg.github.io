@@ -59,7 +59,7 @@
     if (!p.games || !p.games.length) return "";
     return `<ul class="games">${p.games
       .map((g) => `<li><span><b>${esc(g.title)}</b>${g.blurb ? `<span class="g-blurb">${esc(g.blurb)}</span>` : ""}</span>
-        ${g.url ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">Play in browser</a>` : '<span class="soon">Link coming soon</span>'}</li>`)
+        ${g.url ? `<a class="btn" href="${esc(g.url)}" target="_blank" rel="noopener">${g.kind === "download" ? "Download" : "Play in browser"}</a>` : '<span class="soon">Link coming soon</span>'}</li>`)
       .join("")}</ul>`;
   }
 
@@ -97,7 +97,6 @@
       PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
       PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
       PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
-      PROFILE.itch && `<a href="${esc(PROFILE.itch)}" target="_blank" rel="noopener">itch.io</a>`,
       PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">CV (PDF)</a>`,
     ].filter(Boolean);
     $("introLinks").innerHTML = links.join("");
@@ -107,7 +106,6 @@
       ["Email", PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`],
       ["LinkedIn", PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">markussulg</a>`],
       ["GitHub", PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">markussulg</a>`],
-      ["itch.io", PROFILE.itch && `<a href="${esc(PROFILE.itch)}" target="_blank" rel="noopener">Games</a>`],
       ["CV", PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">Download PDF</a>`],
       ["Based in", esc(PROFILE.location)],
     ].filter(([, v]) => v);

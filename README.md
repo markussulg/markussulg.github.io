@@ -58,3 +58,12 @@ Then open http://localhost:8000
 4. After a minute or two the site is live at https://markussulg.github.io
 
 A custom domain can be added later under Settings → Pages.
+
+## Private notes
+
+Write remarks about the site itself in `js/notes.js` (see the comments at the top of that file).
+They appear as yellow notes when you preview the site on your own computer: toggle them with the
+**Notes** button in the bottom-right corner, or press **N**.
+
+`js/notes.js` is in `.gitignore`, so it never goes to GitHub, and the live site never tries to load it.
+Because it isn't in git, keep your own copy if you move the folder.

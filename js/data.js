@@ -13,7 +13,6 @@ const PROFILE = {
   email: "markus7sulg@gmail.com",
   github: "https://github.com/markussulg",
   linkedin: "https://www.linkedin.com/in/markussulg/",
-  itch: "", // TODO: your itch.io page, e.g. "https://markussulg.itch.io"
   cv: "assets/cv.pdf",
 };
 
@@ -228,13 +227,14 @@ const PROJECTS = [
     title: "Game jam games",
     status: "shipped",
     year: "Team projects",
-    oneLiner: "Small games made with teams under jam deadlines. Two of them are playable in your browser.",
+    oneLiner: "Small games made with teams under jam deadlines. Two of them you can play right now.",
+    // kind: "browser" shows "Play in browser", "download" shows "Download"
     games: [
-      { title: "Cawlector", blurb: "", url: "" }, // TODO: one-line description and itch.io link
-      { title: "Kretk", blurb: "", url: "" },     // TODO: one-line description and itch.io link
+      { title: "Cawlector", blurb: "", url: "https://mxssw.itch.io/crawlector", kind: "browser" }, // TODO: one-line description
+      { title: "Kretk", blurb: "A horror trek through a haunted bog to get a shovel back, past wisps, wolves and mermaids.", url: "https://taavi200.itch.io/kretk", kind: "download" },
     ],
     tags: ["Rapid prototyping", "Teamwork", "Shipping to a deadline"],
-    links: { itch: "" }, // TODO: link to your itch.io collection
+    links: { itch: "" }, // TODO: link to an itch.io collection of your jam games, once you make one
   },
 ];
 

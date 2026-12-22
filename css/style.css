@@ -246,3 +246,24 @@ a.media { text-decoration: none; cursor: zoom-in; }
 .games b { font-weight: 500; }
 .g-blurb { display: block; color: var(--muted); font-size: 14px; }
 .soon { font-size: 13px; color: var(--faint); }
+
+/* ============ Private notes layer (localhost only) ============ */
+.pnote { display: none; }
+.notes-on .pnote {
+  display: block; margin: 0 0 16px; padding: 12px 16px;
+  background: #fff6c9; color: #4a3b00; border: 1px solid #f0d870; border-radius: 10px;
+  font-size: 14px; line-height: 1.5;
+}
+.card .pnote { margin: 0 24px 20px; }
+.notes-on .pnote-general { margin-top: 24px; }
+.pnote-title { margin: 0 0 4px; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.pnote ul { margin: 0; padding-left: 18px; }
+.pnote li.done { text-decoration: line-through; opacity: .55; }
+.pnote-toggle {
+  position: fixed; right: 20px; bottom: 20px; z-index: 20; cursor: pointer;
+  font: 500 14px var(--font); padding: 9px 14px; border-radius: 999px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 20px -8px rgb(0 0 0 / .3);
+}
+.pnote-toggle span { display: inline-block; min-width: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #f0d870; color: #4a3b00; font-size: 12px; }
+.notes-on .pnote-toggle { background: #fff6c9; color: #4a3b00; border-color: #f0d870; }
