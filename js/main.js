@@ -121,29 +121,37 @@
     $("photo").src = PROFILE.photo;
     $("cvNav").href = PROFILE.cv;
 
-    const links = [
-      PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">Email</a>`,
-      PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
-      PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">GitHub</a>`,
-      PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">CV</a>`,
+    // Contact section
+    $("contactText").textContent = PROFILE.contactText || "";
+    const btns = [
+      PROFILE.email && ["Email me", `mailto:${PROFILE.email}`, PROFILE.email, true],
+      PROFILE.discord && ["Discord", "", PROFILE.discord, false],
+      PROFILE.linkedin && ["LinkedIn", PROFILE.linkedin, "markussulg", false],
     ].filter(Boolean);
-    $("introLinks").innerHTML = links.join("");
-
-    $("aboutText").innerHTML = ABOUT.map((p) => `<p>${esc(p)}</p>`).join("");
-    $("offClock").innerHTML = (PROFILE.offClock || []).map((t) => `<li>${esc(t)}</li>`).join("");
-    const contact = [
-      ["Email", PROFILE.email && `<a href="mailto:${esc(PROFILE.email)}">${esc(PROFILE.email)}</a>`],
-      ["LinkedIn", PROFILE.linkedin && `<a href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener">markussulg</a>`],
-      ["GitHub", PROFILE.github && `<a href="${esc(PROFILE.github)}" target="_blank" rel="noopener">markussulg</a>`],
-      ["CV", PROFILE.cv && `<a href="${esc(PROFILE.cv)}" target="_blank" rel="noopener">Download PDF</a>`],
-    ].filter(([, v]) => v);
-    $("contact").innerHTML = contact.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join("");
+    $("contactButtons").innerHTML = btns
+      .map(([label, href, detail, primary]) => href
+        ? `<a class="contact-btn${primary ? " primary" : ""}" href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><b>${label}</b><span>${esc(detail)}</span></a>`
+        : `<button class="contact-btn copy" type="button" data-copy="${esc(detail)}"><b>${label}</b><span>${esc(detail)}</span></button>`)
+      .join("");
   }
+
+  // Discord has no link: clicking copies the username.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".contact-btn.copy");
+    if (!b) return;
+    navigator.clipboard && navigator.clipboard.writeText(b.dataset.copy);
+    b.querySelector("span").textContent = "Copied to clipboard";
+    setTimeout(() => (b.querySelector("span").textContent = b.dataset.copy), 1600);
+  });
 
   // ---------- Spotlight ----------
   function renderSpotlight() {
     const p = PROJECTS.find((x) => x.featured);
     if (!p) return $("spotlight").remove();
+    const fmt = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+    const chapters = (p.chapters || [])
+      .map((c) => `<button class="chapter" type="button" data-t="${+c.t}"><span class="ch-time">▶ ${fmt(+c.t)}</span>${esc(c.label)}</button>`)
+      .join("");
     $("spotlight").innerHTML = `<article class="spot" id="${esc(p.id)}">
       ${media(p)}
       <div class="spot-body">
@@ -151,28 +159,41 @@
           <div class="meta">${status(p.status)}${p.year ? `<span>${esc(p.year)}</span>` : ""}</div>
           <h2>${esc(p.title)}</h2>
           <p>${esc(p.oneLiner)}</p>
-          ${tags(p)}
           ${actions(p, true)}
-          ${credit(p)}
         </div>
         <div class="spot-side">
-          ${highlights(p)}
-          ${facts({ goal: p.goal, result: p.result })}
+          ${chapters ? `<p class="spot-label"><span class="arrow-up" aria-hidden="true">↑</span> Spot my work in the trailer</p><div class="chapters">${chapters}</div>` : ""}
+          ${tags(p)}
+          ${credit(p)}
         </div>
       </div>
     </article>`;
   }
 
+  // Play a YouTube video in its media box from a given second.
+  function playYT(box, id, t) {
+    const old = box.querySelector("iframe, .yt-play");
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?start=${+t}&autoplay=1&rel=0&modestbranding=1`;
+    f.title = "Video player";
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.allowFullscreen = true;
+    old.replaceWith(f);
+  }
+  document.addEventListener("click", (e) => {
+    const c = e.target.closest(".chapter");
+    if (!c) return;
+    const spot = c.closest(".spot");
+    const p = PROJECTS.find((x) => x.id === spot.id);
+    playYT(spot.querySelector(".media.yt"), p.media.id, c.dataset.t);
+    spot.querySelector(".media.yt").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
   // Swap a YouTube thumbnail for the real player when clicked.
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".yt-play");
     if (!b) return;
-    const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?start=${+b.dataset.start}&autoplay=1&rel=0&modestbranding=1`;
-    f.title = b.getAttribute("aria-label");
-    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    f.allowFullscreen = true;
-    b.replaceWith(f);
+    playYT(b.parentElement, b.dataset.yt, b.dataset.start);
   });
 
   // ---------- Work: one grid per group ----------
@@ -205,8 +226,12 @@
     $("groups").innerHTML = GROUPS.map((g) => {
       const list = PROJECTS.filter((p) => !p.featured && p.group === g.id).sort((a, b) => ORDER[a.status] - ORDER[b.status]);
       if (!list.length) return "";
-      return `<div class="group" id="group-${esc(g.id)}">
-        <div class="group-head"><h3>${esc(g.title)}</h3>${g.hint ? `<p class="hint">${esc(g.hint)}</p>` : ""}</div>
+      return `<div class="group${g.style ? " " + esc(g.style) : ""}" id="group-${esc(g.id)}" data-c="${esc(g.theme || "sky")}">
+        <div class="group-head">
+          <span class="group-icon">${icon(g.icon || "sparkle", 26)}</span>
+          <div><h3>${esc(g.title)}</h3>${g.hint ? `<p class="hint">${esc(g.hint)}</p>` : ""}</div>
+          <span class="group-count">${list.length}</span>
+        </div>
         <div class="grid">${list.map(card).join("")}</div>
       </div>`;
     }).join("");
@@ -237,6 +262,32 @@
     setOpen(card, !card.classList.contains("open"), true);
   });
 
+  // ---------- Game jams ----------
+  function renderJams() {
+    const p = PROJECTS.find((x) => x.group === "jams");
+    if (!p) return document.getElementById("jams").remove();
+    const tiles = (p.games || [])
+      .map((g, i) => `<article class="jam-game" data-c="${["peach", "lilac", "mint", "rose"][i % 4]}">
+        <span class="jam-cover">${icon("controller", 56)}</span>
+        <h3>${esc(g.title)}</h3>
+        ${g.blurb ? `<p>${esc(g.blurb)}</p>` : ""}
+        ${g.url
+          ? `<a class="btn${g.kind === "download" ? "" : " primary"}" href="${esc(g.url)}" target="_blank" rel="noopener">${g.kind === "download" ? "Download" : "Play in browser"}</a>`
+          : '<span class="soon">Link coming soon</span>'}
+      </article>`)
+      .join("");
+    $("jamsInner").innerHTML = `
+      <div class="jams-text">
+        <p class="jams-kicker">Side quest</p>
+        <h2 id="jamsTitle">${esc(p.title === "Game jam games" ? "Game jams" : p.title)}</h2>
+        <p>${esc(p.intro || p.oneLiner)}</p>
+        ${p.others && p.others.length ? `<p class="jams-others">Also made: ${p.others.map(esc).join(", ")}</p>` : ""}
+        ${tags(p)}
+        ${actions(p, false)}
+      </div>
+      <div class="jam-games">${tiles}</div>`;
+  }
+
   // ---------- Writing ----------
   function renderPosts() {
     $("posts").innerHTML = POSTS.map(
@@ -251,6 +302,7 @@
   renderProfile();
   renderSpotlight();
   renderGroups();
+  renderJams();
   renderPosts();
 
   // A link like yoursite/#doc-assistant opens that project: handy for job applications.

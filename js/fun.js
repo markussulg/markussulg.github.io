@@ -1,37 +1,59 @@
 // ============================================================
 //  PLAYFUL BITS
-//  1. Stickers around the photo that visitors can drag around.
-//  2. A small critter that wanders along the hero, runs from the cursor
-//     and says something when you poke it.
-//  Both stay still for visitors who prefer reduced motion.
+//  1. Stickers around the photo: drag them around, click one to see its photo.
+//  2. Critters that wander, run from the cursor and talk when poked:
+//     a lizard in the hero and a crab in the game jam section.
+//  Everything stays still for visitors who prefer reduced motion.
 // ============================================================
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- 1. Draggable stickers ----------
+  // ---------- 1. Stickers ----------
   const stage = document.getElementById("portrait");
-  const spots = [ // starting positions around the photo, in % of the stage, plus a tilt
-    [2, 8, -8], [64, 2, 6], [76, 40, -4], [66, 80, 7], [0, 74, 5], [-4, 42, -6],
-  ];
+  const photo = document.getElementById("photo");
+  const caption = document.getElementById("photoCaption");
+  const mainPhoto = PROFILE.photo;
+  let shown = null; // sticker whose photo is showing
+
+  function showPhoto(st, el) {
+    const back = shown === el || !st.photo;
+    document.querySelectorAll(".sticker.on").forEach((s) => s.classList.remove("on"));
+    photo.classList.add("swap");
+    setTimeout(() => {
+      photo.src = back ? mainPhoto : st.photo;
+      caption.textContent = back ? "" : st.caption || st.text;
+      photo.classList.remove("swap");
+    }, 180);
+    shown = back ? null : el;
+    if (!back) el.classList.add("on");
+  }
+
+  const spots = [[0, 8, -8], [66, 2, 6], [78, 42, -4], [66, 82, 7], [-2, 76, 5], [-6, 42, -6]];
   const colors = ["peach", "mint", "sky", "lilac", "butter", "rose"];
-  (PROFILE.stickers || []).slice(0, spots.length).forEach((text, i) => {
-    const el = document.createElement("span");
-    el.className = "sticker";
+  (PROFILE.stickers || []).slice(0, spots.length).forEach((raw, i) => {
+    const st = typeof raw === "string" ? { text: raw } : raw;
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "sticker" + (st.photo ? " has-photo" : "");
     el.dataset.c = colors[i % colors.length];
-    el.textContent = text;
+    el.innerHTML = (st.photo ? '<span class="cam" aria-hidden="true">📷</span>' : "") + st.text.replace(/[<>&]/g, "");
+    if (st.photo) el.setAttribute("aria-label", `${st.text}: show photo`);
     const [x, y, r] = spots[i];
     el.style.left = x + "%";
     el.style.top = y + "%";
     el.style.setProperty("--r", r + "deg");
     stage.appendChild(el);
 
+    let startX, startY, moved;
     el.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
       el.setPointerCapture(e.pointerId);
-      el.classList.add("held");
       const box = stage.getBoundingClientRect();
       const dx = e.clientX - el.offsetLeft - box.left, dy = e.clientY - el.offsetTop - box.top;
+      startX = e.clientX; startY = e.clientY; moved = false;
       const move = (ev) => {
+        if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 5) return;
+        moved = true;
+        el.classList.add("held");
         el.style.left = ev.clientX - box.left - dx + "px";
         el.style.top = ev.clientY - box.top - dy + "px";
       };
@@ -43,87 +65,111 @@
       el.addEventListener("pointermove", move);
       el.addEventListener("pointerup", up);
     });
+    el.addEventListener("click", () => {
+      if (moved) return;               // it was a drag, not a click
+      if (st.photo) showPhoto(st, el);
+      else { el.classList.remove("wiggle"); void el.offsetWidth; el.classList.add("wiggle"); }
+    });
   });
 
-  // ---------- 2. The critter ----------
-  const track = document.getElementById("critterTrack");
-  if (!track) return;
-  track.innerHTML = `
-    <button class="critter" type="button" aria-label="A small critter">
-      <svg viewBox="0 0 60 48" width="60" height="48">
-        <ellipse cx="30" cy="44" rx="18" ry="3" class="c-shadow"/>
-        <g class="c-body">
-          <path d="M20 12 L15 2 L25 9 Z M40 12 L45 2 L35 9 Z" class="c-ear"/>
-          <ellipse cx="30" cy="26" rx="20" ry="15" class="c-fur"/>
-          <ellipse cx="30" cy="31" rx="11" ry="7" class="c-belly"/>
-          <g class="c-eyes"><circle cx="23" cy="22" r="3.2"/><circle cx="37" cy="22" r="3.2"/></g>
-          <circle cx="24" cy="21" r="1" class="c-shine"/><circle cx="38" cy="21" r="1" class="c-shine"/>
-          <path d="M27 28 q3 2.5 6 0" class="c-mouth"/>
-        </g>
-        <g class="c-legs"><rect x="18" y="38" width="5" height="6" rx="2.5"/><rect x="37" y="38" width="5" height="6" rx="2.5"/></g>
-      </svg>
-    </button>
-    <span class="bubble" role="status"></span>`;
-  const critter = track.querySelector(".critter");
-  const bubble = track.querySelector(".bubble");
-  const lines = [
-    "Hi! Markus built critters like me for a VR game.",
-    "I run away from cursors. It's a whole state machine.",
-    "Behaviour tree says: idle, wander, flee. Mostly flee.",
-    "Have you seen the Work section? I'm not in it. Rude.",
-    "Psst. The CV button is up top.",
-    "I was made with plain JavaScript. No engine. Respect.",
-  ];
-  let x = 40, dir = 1, speed = 0, target = 200, pause = 0, lineIdx = 0, bubbleTimer;
-
-  function say(text) {
-    bubble.textContent = text;
-    bubble.classList.add("show");
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 2800);
-  }
-
-  critter.addEventListener("click", () => {
-    critter.classList.remove("hop");
-    void critter.offsetWidth; // restart the hop animation
-    critter.classList.add("hop");
-    say(lines[lineIdx++ % lines.length]);
-  });
-
+  // ---------- 2. Critters ----------
   let mouseX = -9999, mouseY = -9999;
   document.addEventListener("pointermove", (e) => { mouseX = e.clientX; mouseY = e.clientY; });
 
-  function place() {
-    critter.style.transform = `translateX(${x}px) scaleX(${dir})`;
-    bubble.style.left = Math.max(0, Math.min(x - 40, track.clientWidth - 230)) + "px";
-  }
+  const LIZARD = `
+    <svg viewBox="0 0 92 40" width="124" height="54">
+      <ellipse cx="48" cy="36" rx="26" ry="2.5" class="c-shadow"/>
+      <g class="tail"><path d="M31 21 Q16 21 3 29 Q17 27 31 27 Z" class="liz-skin"/></g>
+      <g class="legs-a"><path d="M58 25 l3 7 l4 1" class="liz-leg"/><path d="M36 25 l-3 7 l-4 1" class="liz-leg"/></g>
+      <g class="legs-b"><path d="M55 25 l-2 7 l-4 1" class="liz-leg back"/><path d="M39 25 l3 7 l4 1" class="liz-leg back"/></g>
+      <g class="body">
+        <ellipse cx="46" cy="23" rx="17" ry="6.5" class="liz-skin"/>
+        <ellipse cx="46" cy="26" rx="13" ry="3" class="liz-belly"/>
+        <circle cx="40" cy="20" r="1.6" class="liz-spot"/><circle cx="47" cy="19" r="1.8" class="liz-spot"/><circle cx="54" cy="20.5" r="1.4" class="liz-spot"/>
+        <ellipse cx="67" cy="20" rx="9" ry="5.5" class="liz-skin"/>
+        <circle cx="70" cy="18" r="1.9" class="c-eye"/><circle cx="70.6" cy="17.4" r=".6" class="c-shine"/>
+        <path d="M71 22.5 q3 .6 5-.6" class="c-mouth"/>
+      </g>
+    </svg>`;
 
-  if (calm) { place(); return; }
+  const CRAB = `
+    <svg viewBox="0 0 64 42" width="84" height="55">
+      <ellipse cx="32" cy="39" rx="20" ry="2.5" class="c-shadow"/>
+      <g class="legs-a"><path d="M20 28 l-8 6 M20 25 l-10 3 M44 28 l8 6 M44 25 l10 3" class="crab-leg"/></g>
+      <g class="claw-l"><path d="M19 22 l-7-7" class="crab-leg"/><path d="M12 15 q-6-3-4-9 q4 2 4 5 q2-4 6-3 q-1 6-6 7z" class="crab-shell"/></g>
+      <g class="claw-r"><path d="M45 22 l7-7" class="crab-leg"/><path d="M52 15 q6-3 4-9 q-4 2-4 5 q-2-4-6-3 q1 6 6 7z" class="crab-shell"/></g>
+      <g class="body">
+        <path d="M27 17 v-6 M37 17 v-6" class="crab-leg"/>
+        <circle cx="27" cy="10" r="3" class="c-eyewhite"/><circle cx="37" cy="10" r="3" class="c-eyewhite"/>
+        <circle cx="27.5" cy="10.5" r="1.5" class="c-eye"/><circle cx="37.5" cy="10.5" r="1.5" class="c-eye"/>
+        <ellipse cx="32" cy="25" rx="14" ry="9" class="crab-shell"/>
+        <path d="M28 27 q4 3 8 0" class="c-mouth"/>
+      </g>
+    </svg>`;
 
-  function tick() {
-    const w = track.clientWidth - 60;
-    const r = critter.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    const near = Math.hypot(mouseX - cx, mouseY - cy) < 110;
+  function critter(trackId, svg, width, lines, opts = {}) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    track.innerHTML = `<button class="critter ${opts.cls || ""}" type="button" aria-label="${opts.label || "A small critter"}">${svg}</button><span class="bubble" role="status"></span>`;
+    const el = track.querySelector(".critter");
+    const bubble = track.querySelector(".bubble");
+    let x = opts.startX || 60, dir = 1, speed = 0, target = 300, pause = 0, idx = 0, timer;
 
-    if (near) {                       // flee
-      dir = mouseX < cx ? 1 : -1;
-      speed = 4.5;
-      critter.classList.add("scared");
-    } else {
-      critter.classList.remove("scared");
-      if (pause > 0) { pause--; speed = 0; }
-      else {
-        if (Math.abs(target - x) < 4) { target = Math.random() * w; pause = 60 + Math.random() * 160; }
-        dir = target > x ? 1 : -1;
-        speed = 1.1;
+    el.addEventListener("click", () => {
+      el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop");
+      bubble.textContent = lines[idx++ % lines.length];
+      bubble.classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => bubble.classList.remove("show"), 3000);
+    });
+
+    const place = () => {
+      // Sideways walkers (the crab) never turn around; the lizard faces where it goes.
+      el.style.transform = `translateX(${x}px)` + (opts.sideways ? "" : ` scaleX(${dir})`);
+      // Bubble sits beside the critter, on whichever side has room.
+      const right = x + width + 260 < track.clientWidth;
+      bubble.style.left = (right ? x + width + 8 : Math.max(0, x - 258)) + "px";
+      bubble.classList.toggle("left", !right);
+    };
+    if (calm) { place(); return; }
+
+    (function tick() {
+      const w = track.clientWidth - width;
+      const r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (Math.hypot(mouseX - cx, mouseY - cy) < 120) {     // flee from the cursor
+        dir = mouseX < cx ? 1 : -1;
+        speed = opts.fleeSpeed || 5;
+        el.classList.add("scared");
+      } else {
+        el.classList.remove("scared");
+        if (pause > 0) { pause--; speed = 0; }
+        else {
+          if (Math.abs(target - x) < 4) { target = Math.random() * w; pause = 50 + Math.random() * 170; }
+          dir = target > x ? 1 : -1;
+          speed = opts.speed || 1.2;
+        }
       }
-    }
-    x = Math.max(0, Math.min(w, x + dir * speed));
-    if (x <= 0 || x >= w) target = Math.random() * w;
-    critter.classList.toggle("walking", speed > 0);
-    place();
-    requestAnimationFrame(tick);
+      x = Math.max(0, Math.min(w, x + dir * speed));
+      if (x <= 0 || x >= w) target = Math.random() * w;
+      el.classList.toggle("walking", speed > 0);
+      place();
+      requestAnimationFrame(tick);
+    })();
   }
-  requestAnimationFrame(tick);
+
+  critter("lizardTrack", LIZARD, 124, [
+    "Hi! I'm a lizard. Markus built the AI for creatures like me in Bootstrap Island.",
+    "Spot my cousin in the trailer at 0:22.",
+    "Idle, wander, flee. That's my whole state machine. Mostly flee.",
+    "The work is just below. I'll wait here.",
+    "No game engine here. Just plain JavaScript and a lot of courage.",
+  ], { cls: "lizard", label: "A small lizard", speed: 1.3, fleeSpeed: 6 });
+
+  critter("crabTrack", CRAB, 84, [
+    "I'm the game jam crab. I walk sideways, like every jam schedule.",
+    "A theme, a deadline, a team, a game. Repeat.",
+    "Markus didn't make the first crab, but he taught it new tricks.",
+    "Two of these games you can play right now. Go on.",
+  ], { cls: "crab", label: "A small crab", sideways: true, speed: 1.6, fleeSpeed: 5, startX: 200 });
 })();

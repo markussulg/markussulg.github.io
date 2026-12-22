@@ -6,28 +6,41 @@
 
 const PROFILE = {
   name: "Markus Sulg",
-  role: "Applied AI engineer",
+  role: "Game systems engineer",
   location: "Tartu, Estonia",
   photo: "assets/markus.webp",
   hello: "Hi, I'm Markus 👋",
-  headline: "I build things that work better than the default.",
+  headline: "I like creating experiences people enjoy.",
   sub:
-    "Applied AI engineer in Tartu. I spent three years building creatures and construction systems for a VR game on Steam. Now I build software with AI assistants, and my own projects. As a kid I wanted to be an inventor. I'm working on it.",
-  // Draggable labels around the photo. Keep them short.
-  stickers: ["VR systems", "Python", "Game AI", "AI assistants", "Folk dancer", "Game jams"],
-  offClock: ["Estonian folk dance", "Floorball", "Competitive esports", "Gaming analysis", "Side inventions"],
+    "Game systems engineer from Tartu. For three years I built creatures, construction and AI for a VR game on Steam. Now I make my own games and tools, and study data science. As a kid I wanted to be an inventor. I'm working on it.",
+  // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
+  // photo: a picture in assets/ (square works best), caption: a short line shown under it.
+  stickers: [
+    { text: "VR systems", photo: "", caption: "" },
+    { text: "Game AI", photo: "", caption: "" },
+    { text: "Game jams", photo: "", caption: "" },
+    { text: "Folk dancer", photo: "", caption: "" },   // TODO: folk dance photo
+    { text: "Floorball", photo: "", caption: "" },     // TODO: floorball photo
+    { text: "Inventor", photo: "", caption: "" },
+  ],
+  // Contact section. Empty values are hidden.
+  contactText:
+    "Want to make something together, talk about a role, or just say hi? I'm happiest with a real conversation, so message me.",
   email: "markus7sulg@gmail.com",
-  github: "https://github.com/markussulg",
+  discord: "", // TODO: your Discord username
   linkedin: "https://www.linkedin.com/in/markussulg/",
+  github: "https://github.com/markussulg",
   cv: "assets/cv.pdf",
 };
 
 // Groups in the Work section, in display order.
 const GROUPS = [
-  { id: "pro", title: "Professional", hint: "Shipped games and client work." },
-  { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data." },
-  { id: "now", title: "Building now", hint: "Current projects. These cards fill in as the work happens." },
-  { id: "games", title: "Game jams", hint: "" },
+  // theme: the colour of the group's band (peach, mint, sky, lilac, butter, rose)
+  // style: "wip" draws its cards as work in progress
+  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
+  { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
+  { id: "now", title: "Building now", hint: "Work in progress. These cards fill in as I go.", theme: "butter", icon: "hammer", style: "wip" },
+  // Game jams have their own section further down (see the game-jams project).
 ];
 
 // ------------------------------------------------------------
@@ -57,15 +70,13 @@ const PROJECTS = [
     title: "Bootstrap Island",
     status: "shipped",
     year: "2023–2026",
-    oneLiner:
-      "A VR survival game by Maru VR, released on Steam. As a game systems engineer I built core gameplay systems: construction, creature AI and humanoid AI.",
-    highlights: [
-      ["Construction system:", "modular VR building from scratch, with build stages, physics attachment for wood, cordage and palm leaf, and tool-hit detection."],
-      ["Wildlife AI:", "behaviour for apes, reptiles and flying threats, with day/night states and boss encounters."],
-      ["Humanoid AI:", "a 5-tier tribal reputation system that changes how characters move and behave, plus combat and ranged weapons."],
-      ["Engine work:", "extended the world spawning framework, profiled performance and fixed bugs across the codebase for VR stability."],
+    oneLiner: "A VR survival game by Maru VR on Steam. I spent three years building its construction, creatures and AI.",
+    // Clickable timestamps: each one plays the trailer from that moment.
+    chapters: [
+      { label: "Creature AI", t: 22 },
+      { label: "Construction system", t: 61 },
     ],
-    tags: ["Unreal Engine", "C++", "Blueprints", "VR", "Gameplay AI"],
+    tags: ["Unreal Engine", "C++", "VR", "Gameplay AI"],
     links: { store: "https://store.steampowered.com/app/1942110/Bootstrap_Island/" },
     media: {
       type: "youtube",
@@ -73,7 +84,7 @@ const PROJECTS = [
       start: 61,
       title: "Bootstrap Island launch trailer",
       credit:
-        "Video: Bootstrap Island launch trailer © Maru VR, shown from the official YouTube channel. My systems appear from 1:01.",
+        "Video: Bootstrap Island launch trailer © Maru VR, from the official YouTube channel.",
     },
   },
   {
@@ -245,11 +256,15 @@ const PROJECTS = [
   {
     id: "game-jams",
     cover: { color: "sky", icon: "controller" },
-    group: "games",
+    group: "jams",
     title: "Game jam games",
     status: "shipped",
     year: "Team projects",
     oneLiner: "Small games made with teams under jam deadlines. Two of them you can play right now.",
+    // TODO: make this sound like you: which jams, what you usually do on a team, a favourite moment
+    intro:
+      "Game jams are a big part of me: a theme, a tight deadline, a team, and at the end a game people can actually play. They taught me to cut scope, prototype fast and finish.",
+    others: ["Agrometry", "Conquestinare"],
     // kind: "browser" shows "Play in browser", "download" shows "Download"
     games: [
       { title: "Cawlector", blurb: "", url: "https://mxssw.itch.io/crawlector", kind: "browser" }, // TODO: one-line description
@@ -271,7 +286,3 @@ const POSTS = [
   },
 ];
 
-const ABOUT = [
-  "Three years as a game systems engineer at Maru VR, before that Perfoon Games and Kanvas.ai. Computer science at the University of Tartu (cum laude), now a data science master's.",
-  "The fun part for me is the clever solution: the one that's clearly better than the obvious path. I like building it with people I get along with, and then showing it off.",
-];
