@@ -50,8 +50,8 @@ const PROFILE = {
 const GROUPS = [
   // theme: the colour of the group's band (peach, mint, sky, lilac, butter, rose)
   // style: "wip" draws its cards as work in progress
-  { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
   { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
+  { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
   { id: "now", title: "Building now", hint: "Work in progress. These cards fill in as I go.", theme: "butter", icon: "hammer", style: "wip" },
   // Game jams have their own section further down (see the game-jams project).
 ];
@@ -169,9 +169,11 @@ const PROJECTS = [
     year: "ML course project",
     oneLiner: "A machine learning model that predicts the main tree species of a forest stand from satellite data.",
     problem: "Predict the main tree species of every Estonian forest stand inventoried since 2022, about 700,000 stands, from satellite images.",
-    approach: "A team project for a machine learning course. I made 16 of the 41 commits: I sped up the satellite image downloader, found and fixed a leak between the training and test data, and worked on data preparation, features, model comparison and the maps.",
+    approach: "A team project for a machine learning course. I made 16 of the 41 commits, on data preparation, features, model comparison and the maps. I wrote much of that code with Claude as a coding assistant, including the validation and reproducibility code, and reviewed the results.",
     result: "79.4% accuracy on 111,000 test stands. XGBoost reached 72.6% on the same stands.",
     highlights: [
+      ["Faster downloads:", "I sped up the satellite image downloader from about 1,000 to about 70,000 stands an hour, with identical output."],
+      ["No leak:", "I built the data split so no stand is in more than one split. The old method would have put about 35,000 stands in both training and test."],
       ["Kept the hard cases:", "on large stands that are at least 80% one species, the final model scores 94.7%. We kept the small and mixed stands in too, so the overall figure is 79.4%, but it covers real forests and not just the easy ones."],
     ],
     tags: ["Python", "Machine learning", "Real-world data"],
@@ -242,7 +244,7 @@ const PROJECTS = [
     others: ["Agrometry", "Conquestinare"],
     // kind: "browser" shows "Play in browser", "download" shows "Download"
     games: [
-      { title: "Cawlector", blurb: "", url: "https://mxssw.itch.io/crawlector", kind: "browser" }, // TODO: one-line description
+      { title: "Cawlector", blurb: "A crow in 90s Brooklyn snatching anything shiny. Grab goods with a quick-time event and drop them into your basketball-hoop nest before time runs out.", url: "https://mxssw.itch.io/crawlector", kind: "browser" },
       { title: "Kretk", blurb: "A horror trek through a haunted bog to get a shovel back, past wisps, wolves and mermaids.", url: "https://taavi200.itch.io/kretk", kind: "download" },
     ],
     tags: ["Rapid prototyping", "Teamwork", "Shipping to a deadline"],
