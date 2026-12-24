@@ -169,7 +169,7 @@ const PROJECTS = [
     year: "ML course project",
     oneLiner: "A machine learning model that predicts the main tree species of a forest stand from satellite data.",
     problem: "Predict the main tree species of every Estonian forest stand inventoried since 2022, about 700,000 stands, from satellite images.",
-    approach: "A team project for a machine learning course. I made 16 of the 41 commits, on data preparation, features, model comparison and the maps. I wrote much of that code with Claude as a coding assistant, including the validation and reproducibility code, and reviewed the results.",
+    approach: "A team project for a machine learning course. I made 16 of the 41 commits, on data preparation, features, model comparison and the maps, and made the main data and evaluation decisions. I wrote much of that code with Claude as a coding assistant, including the validation and reproducibility code, and reviewed the results.",
     result: "79.4% accuracy on 111,000 test stands. XGBoost reached 72.6% on the same stands.",
     highlights: [
       ["Faster downloads:", "I sped up the satellite image downloader from about 1,000 to about 70,000 stands an hour, with identical output."],
