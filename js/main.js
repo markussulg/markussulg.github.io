@@ -131,6 +131,7 @@
         ? ["Discord", PROFILE.discord, "Send me a message", false]
         : ["Discord", "", PROFILE.discord, false]),   // a plain username is copied on click
       PROFILE.linkedin && ["LinkedIn", PROFILE.linkedin, "markussulg", false],
+      PROFILE.github && ["GitHub", PROFILE.github, "Code and projects", false],
     ].filter(Boolean);
     $("contactButtons").innerHTML = btns
       .map(([label, href, detail, primary]) => href

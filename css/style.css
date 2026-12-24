@@ -8,7 +8,7 @@
   --text: #1f1b16;
   --muted: #5f574c;
   --faint: #6f6558;
-  --accent: #ff5f2e;
+  --accent: #c2410c;   /* 5.2:1 with white text, 4.7:1 on the page background */
   --accent-ink: #ffffff;
   --link: #c2410c;
   --shipped: #1f8a5b;
@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 }
 .hello { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0 0 10px; color: var(--accent); }
 .hero h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.035em; }
-.sub { font-size: 18px; color: var(--muted); max-width: 34rem; margin: 0 0 28px; }
+.sub { font-size: 18px; color: var(--muted); max-width: 30rem; margin: 0 0 28px; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
 .hero-links { display: flex; gap: 18px; font-size: 15px; }
 .hero-links a { color: var(--muted); }
@@ -397,7 +397,7 @@ a.media { text-decoration: none; cursor: zoom-in; }
 }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding: 24px 0 84px; gap: 24px; }
-  .portrait { max-width: 320px; order: -1; }
+  .portrait { max-width: 320px; }
   .spot-body, .card.open .detail, .about-body { grid-template-columns: minmax(0, 1fr); }
   .spot-body { padding: 22px; gap: 20px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
@@ -487,8 +487,17 @@ a.media { text-decoration: none; cursor: zoom-in; }
 body { overflow-x: clip; }
 @media (max-width: 760px) {
   .portrait { aspect-ratio: auto; max-width: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .photo-frame { position: relative; inset: auto; flex: 0 0 72%; aspect-ratio: 1; margin: 0 14% 4px; }
+  .photo-frame { position: relative; inset: auto; flex: 0 0 64%; aspect-ratio: 1; margin: 0 18% 4px; }
   .photo-caption { position: static; flex-basis: 100%; margin: 0 0 6px; }
   .sticker { position: static !important; }
   .sticker.held { transform: rotate(var(--r)); }
+}
+@media (prefers-color-scheme: dark) {
+  /* Light ink on a darker chip: the see-through white made "Download" 1.8:1 */
+  .jams .jam-game .btn:not(.primary) { background: rgb(0 0 0 / .28); }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* Smaller laptops: a smaller photo leaves room for the labels between the text and the window edge */
+  .hero { gap: 56px; }
+  .portrait { max-width: 330px; }
 }

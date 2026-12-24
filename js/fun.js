@@ -46,6 +46,7 @@
     if (st.photo) { el.setAttribute("aria-label", `${st.text}: show photo`); el.setAttribute("aria-pressed", "false"); }
     if (st.default && st.photo) { defaultEl = el; defaultSt = st; }
     const [x, y, r] = spots[i];
+    el.dataset.x = x;
     el.style.left = x + "%";
     el.style.top = y + "%";
     el.style.setProperty("--r", r + "deg");
@@ -60,6 +61,7 @@
       const move = (ev) => {
         if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < 5) return;
         moved = true;
+        el.dataset.dragged = "1";        // the visitor placed it: keepInView leaves it alone
         el.classList.add("held");
         el.style.left = ev.clientX - box.left - dx + "px";
         el.style.top = ev.clientY - box.top - dy + "px";
@@ -80,6 +82,22 @@
   });
 
   if (defaultEl) { photo.src = defaultSt.photo; select(defaultSt, defaultEl); }
+
+  // On narrower screens the outer stickers can poke past the window edge: nudge them back in.
+  function keepInView() {
+    const pad = 12, W = document.documentElement.clientWidth;
+    stage.querySelectorAll(".sticker").forEach((el) => {
+      if (el.dataset.dragged) return;
+      el.style.left = el.dataset.x + "%";
+      if (getComputedStyle(el).position !== "absolute") return;   // phones: stickers wrap under the photo
+      const b = el.getBoundingClientRect();
+      const shift = b.right > W - pad ? W - pad - b.right : b.left < pad ? pad - b.left : 0;
+      if (shift) el.style.left = el.offsetLeft + shift + "px";
+    });
+  }
+  keepInView();
+  addEventListener("resize", keepInView);
+  document.fonts && document.fonts.ready.then(keepInView);
 
   // ---------- 2. Critters ----------
   let mouseX = -9999, mouseY = -9999;

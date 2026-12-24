@@ -55,6 +55,7 @@ Game jams are not a group; they have their own dark band (project with `group: "
 
 `{ title, date, summary, url, draft }`. Drafts are shown only on localhost. If there are
 no published posts, the Writing section and its nav link disappear on the live site.
+Unfinished posts live in `private/drafts/` (git-ignored), not in `posts/`, so they can't be opened by direct link.
 
 ## Facts the content is based on
 
@@ -67,7 +68,7 @@ Public facts from Markus's CV and what he has said. Don't add claims beyond thes
   profiling and bug fixing. Freelance: flying bat AI from scratch.
   - Trailer `KSomvTkmJlU` timestamps: 0:22 critter, 0:42 crab, 1:01 creatures,
     1:10 construction system, 1:20 more creatures, more creatures throughout.
-- **Client VR training simulator** made at Maru VR. Hidden on the site for now (commented out in `js/data.js`). Keep it general (no client name,
+- **Client VR training simulator** made at Maru VR. Not on the site until Maru VR approves; don't add it back, not even commented out (data.js is public). Keep it general (no client name,
   project name, screenshots or scenario details) until Maru VR allows more.
 - **Perfoon Games, Blastronaut** (Steam), 06–08/2023: wave combat, story progression,
   achievements framework, modular construction. Bachelor's thesis work on the automation

@@ -6,14 +6,14 @@
 
 const PROFILE = {
   name: "Markus Sulg",
-  role: "Game systems engineer",
+  role: "Software engineer",
   location: "Tartu, Estonia",
   photo: "assets/images/stickers/vr.webp",   // the starting portrait (matches the default sticker)
   hello: "Hi, I'm Markus 👋",
   headline: "I make software feel alive.",
   // Smaller line under the headline.
   dream: "Kid me wanted to be an inventor. I'm getting there.",
-  sub: "Game systems engineer from Tartu. Three years bringing a VR island to life. Now building my own games and tools.",
+  sub: "Software engineer in Tartu. Three years of game AI and VR on a shipped Steam game. Now I build tools, games and machine learning projects with AI assistants.",
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
   // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
   stickers: [
@@ -90,7 +90,7 @@ const PROJECTS = [
       { label: "More creatures", t: 80 },
     ],
     chaptersNote: "More of my creatures turn up throughout.",
-    tags: ["Unreal Engine", "VR", "Gameplay AI"],
+    tags: ["Unreal Engine", "Blueprints", "VR", "Gameplay AI"],
     links: { store: "https://store.steampowered.com/app/1942110/Bootstrap_Island/" },
     media: {
       type: "youtube",
@@ -101,19 +101,6 @@ const PROJECTS = [
         "Video: Bootstrap Island launch trailer © Maru VR, from the official YouTube channel.",
     },
   },
-  /*{
-    // Kept general on purpose until Maru VR confirms what can be shared.
-    id: "vr-training",
-    cover: { color: "rose", icon: "shield" },
-    group: "pro",
-    title: "VR training simulator for emergency services",
-    status: "shipped",
-    year: "Client project",
-    oneLiner: "Training software for real professionals, built at Maru VR for a client.",
-    highlights: [["Details coming:", "I'm checking with Maru VR what I can share about this project."]],
-    tags: ["VR", "Training simulation", "Unreal Engine"],
-    links: {},
-  },*/
   {
     id: "vr-construction",
     cover: { color: "peach", icon: "hammer" },
@@ -124,9 +111,9 @@ const PROJECTS = [
     oneLiner: "Building shelters with your hands in VR, designed so new buildable objects are quick to add.",
     problem: "Building in VR has to feel physical and stay robust, and designers need to add new objects without new code.",
     approach:
-      "Sequential build stages, physics attachment logic per material (wood, cordage, palm leaf) and modular tool-hit detection, all built from scratch.",
+      "Sequential build stages, physics attachment logic per material (wood, cordage, palm leaf) and modular tool-hit detection, built from scratch, mostly in Blueprints.",
     result: "Shipped in Bootstrap Island on Steam",
-    tags: ["Unreal Engine", "VR interaction", "Physics", "Modular design"],
+    tags: ["Unreal Engine", "Blueprints", "VR interaction", "Physics", "Modular design"],
     links: {},
   },
   {
@@ -136,14 +123,14 @@ const PROJECTS = [
     title: "Creature and humanoid AI",
     status: "shipped",
     year: "Bootstrap Island",
-    oneLiner: "Animals and tribes that react to the player, the time of day and your reputation.",
+    oneLiner: "Animals and tribes that react to the player, the time of day and your reputation. Built mostly in Blueprints.",
     highlights: [
       ["Flying bat AI:", "built from scratch as a freelancer, with physics-based movement and state logic, starting with no Unreal production experience."],
       ["Wildlife:", "owned the pipeline from raw assets to behaviour logic for apes, reptiles and flying threats, including bosses."],
       ["Tribes:", "a 5-tier reputation system with local and global metrics that drives how humanoids behave toward you."],
     ],
     result: "Shipped in Bootstrap Island on Steam",
-    tags: ["Behaviour trees", "State machines", "EQS", "Pathfinding"],
+    tags: ["Blueprints", "Behaviour trees", "State machines", "EQS", "Pathfinding"],
     links: {},
   },
   {
@@ -179,8 +166,8 @@ const PROJECTS = [
     status: "shipped",
     year: "ML course project",
     oneLiner: "A machine learning model that predicts the main tree species of a forest stand from satellite data.",
-    problem: "Predict forest types at national scale, using every forest stand recorded since 2022: about 700,000 stands.",
-    approach: "A team project for a machine learning course: data preparation, a simpler baseline task, then a model for the full task.",
+    problem: "Predict the main tree species of every Estonian forest stand inventoried since 2022, about 700,000 stands, from satellite images.",
+    approach: "A team project for a machine learning course. I made 16 of the 41 commits: I sped up the satellite image downloader, found and fixed a leak between the training and test data, and worked on data preparation, features, model comparison and the maps.",
     result: "79.4% accuracy on 111,000 test stands. XGBoost reached 72.6% on the same stands.",
     tags: ["Python", "Machine learning", "Real-world data"],
     links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
@@ -188,20 +175,8 @@ const PROJECTS = [
       type: "image",
       src: "assets/images/forest-species-map.webp",
       alt: "Map of Estonia where every forest stand is coloured by its predicted main tree species: birch, pine, spruce, grey alder, aspen and black alder",
-      credit: "Predicted main tree species for every Estonian forest stand, 2022. Legend in Estonian: kask = birch, mänd = pine, kuusk = spruce, hall lepp = grey alder, haab = aspen, must lepp = black alder.",
+      credit: "Predicted main tree species for every Estonian forest stand, from 2025 satellite images. Legend in Estonian: kask = birch, mänd = pine, kuusk = spruce, hall lepp = grey alder, haab = aspen, must lepp = black alder.",
     },
-  },
-  {
-    id: "data-story",
-    cover: { color: "butter", icon: "sparkle" },
-    group: "data",
-    title: "Interactive data story",
-    status: "planned",
-    year: "Jan 2027",
-    oneLiner: "A data visualisation project built as an interactive website, ideally on the forest data.",
-    goal: "A page where readers explore the data themselves instead of reading static charts.",
-    tags: ["Data visualisation", "Web"],
-    links: {},
   },
   {
     id: "art-index",
@@ -246,44 +221,6 @@ const PROJECTS = [
     tags: ["Game dev", "AI-assisted development"],
     links: {},
   },
-  {
-    id: "engraving-preview",
-    cover: { color: "butter", icon: "pen" },
-    group: "now",
-    title: "Engraving preview",
-    status: "planned",
-    year: "2027",
-    oneLiner: "Preview how an image looks engraved on wood, metal or leather, with different engraving methods.",
-    problem: "Inspired by my father's engraving tools: you can't see the result before you burn it in.",
-    goal: "A polished tool I use myself, and a live demo right here on this page.",
-    tags: ["Image processing", "Front end", "Interactive tool"],
-    links: {},
-  },
-  {
-    id: "corgi-focus",
-    cover: { color: "rose", icon: "timer" },
-    group: "now",
-    title: "Corgi focus app",
-    status: "planned",
-    year: "2027",
-    oneLiner: "A Pomodoro timer with lofi music and site blocking, kept company by an animated corgi.",
-    goal: "A product other people actually use: 5–10 friends using it regularly.",
-    tags: ["Product", "Browser extension", "Animation"],
-    links: {},
-  },
-  {
-    id: "ai-enemy",
-    cover: { color: "lilac", icon: "chat" },
-    group: "now",
-    title: "Local AI enemy",
-    status: "planned",
-    year: "2027",
-    oneLiner: "A small arena game where a local language model controls an enemy that talks, taunts and reacts.",
-    problem: "Turning model output into reliable game actions, fast enough to feel live.",
-    goal: "Measured latency, and a test set that checks the enemy follows its rules.",
-    tags: ["LLM", "Prompting", "Evaluation", "Game AI"],
-    links: {},
-  },
 
   // ---------------- Game jams ----------------
   {
@@ -310,12 +247,5 @@ const PROJECTS = [
 
 // Writing, newest first.
 const POSTS = [
-  {
-    title: "How I build a game with AI assistants",
-    date: "Dec 2026",
-    summary: "What Codex, Gemini and Claude are good and bad at in real game development.",
-    url: "posts/how-i-build-a-game-with-ai.html",
-    draft: true,
-  },
 ];
 
