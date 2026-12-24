@@ -195,7 +195,7 @@ const PROJECTS = [
     oneLiner: "Interactive dashboards of European and Estonian art auction data, built in Python and Streamlit at Kanvas.ai.",
     problem: "Turn scattered historical auction records into a market index that investors can read.",
     approach:
-      "Python pipelines that collect, clean and structure Estonian auction data from 2002 onward. For the European index I fixed and extended scrapers my teammates started and built the European dashboard pages: price index, sales volume, artists and auction houses.",
+      "Python pipelines that collect, clean and structure Estonian auction data from 2002 onward, from Haus, Vaal, Vernissage and e-kunstisalong. For the European index I fixed and extended scrapers my teammates started and built the European dashboard pages: price index, sales volume, artists and auction houses.",
     tags: ["Python", "Streamlit", "Data pipelines", "Data visualisation"],
     links: { code: "https://github.com/kanvas-ai/artindex" },
     media: {
