@@ -77,14 +77,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 ::selection { background: var(--accent); color: var(--accent-ink); }
 
 /* ============ Header ============ */
+/* The bar's background spans the whole window; its contents line up with the page. */
 .site-header {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 68px; position: sticky; top: 0; z-index: 10;
+  position: sticky; top: 0; z-index: 10;
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: saturate(1.4) blur(10px);
 }
 .name { white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
 .name::after { content: "."; color: var(--accent); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .site-header nav { display: flex; gap: 6px; font-size: 15px; }
 .site-header nav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; transition: background .15s, color .15s; }
 .site-header nav a:hover { color: var(--text); background: var(--sunken); }
@@ -104,7 +105,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .hero-links a { color: var(--muted); }
 .hero-links a:hover { color: var(--accent); }
 
-.portrait { position: relative; aspect-ratio: 1; max-width: 420px; width: 100%; justify-self: center; touch-action: none; }
+/* Vertical swipes over the photo still scroll the page; only the labels capture drags */
+.portrait { position: relative; aspect-ratio: 1; max-width: 420px; width: 100%; justify-self: center; touch-action: pan-y; }
 .photo {
   display: block; border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
   box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--line);
@@ -127,6 +129,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .photo-caption { position: absolute; left: 15%; right: 15%; bottom: -14px; margin: 0; text-align: center; font: 600 15px var(--display); color: var(--muted); min-height: 1.4em; }
 .sticker { font-family: var(--font); }
 .sticker.has-photo { cursor: pointer; }
+.sticker { touch-action: none; }
+@media (max-width: 760px) { .sticker { touch-action: manipulation; } }   /* phones: labels sit in a row and only need taps */
 .sticker .cam { margin-right: 5px; vertical-align: -2px; }
 .sticker.on { background: var(--ci); color: var(--c); }
 .sticker.wiggle { animation: wiggle .4s; }
@@ -273,12 +277,17 @@ a.media { text-decoration: none; cursor: zoom-in; }
 .yt-play:hover img { opacity: 1; transform: scale(1.02); }
 .yt-play:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 .yt-btn {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  /* Top left: over the dark sky, clear of the game's logo */
+  position: absolute; left: 22px; top: 22px;
   display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--accent-ink);
   font: 600 16px var(--font); padding: 14px 24px 14px 18px; border-radius: 999px;
   box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000); transition: transform .15s;
 }
-.yt-play:hover .yt-btn { transform: translate(-50%, -52%) scale(1.05); }
+.yt-play:hover .yt-btn { transform: translateY(-2px) scale(1.05); }
+@media (max-width: 760px) {
+  .yt-btn { left: 10px; top: 10px; font-size: 13px; padding: 8px 14px 8px 10px; gap: 6px; }
+  .yt-btn svg { width: 16px; height: 16px; }
+}
 
 /* ============ Sections ============ */
 .section { padding: 72px 0 8px; scroll-margin-top: 68px; }

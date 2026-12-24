@@ -20,7 +20,7 @@
       const mm = Math.floor(start / 60), ss = String(start % 60).padStart(2, "0");
       return `<div class="media yt">
         <button class="yt-play" type="button" data-yt="${esc(m.id)}" data-start="${start}" aria-label="Play ${esc(m.title || p.title)} from ${mm}:${ss}">
-          <img src="https://i.ytimg.com/vi/${esc(m.id)}/hqdefault.jpg" alt="" loading="lazy">
+          <img src="https://i.ytimg.com/vi/${esc(m.id)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.src.replace('maxresdefault','hqdefault')">
           <span class="yt-btn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch from ${mm}:${ss}</span>
         </button>
       </div>`;
