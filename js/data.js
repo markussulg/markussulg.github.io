@@ -13,6 +13,8 @@ const PROFILE = {
   headline: "I make software feel alive.",
   // Smaller line under the headline.
   dream: "Kid me wanted to be an inventor. I'm getting there.",
+  // Which job: keep it the same as the CV, LinkedIn and GitHub.
+  looking: "Open to applied AI, solutions and forward deployed engineering roles.",
   sub: "Software engineer in Tartu. Three years of game AI and VR on a shipped Steam game. Now I build tools, games and machine learning projects with AI assistants.",
   // Labels around the photo. Visitors can drag them; a click shows the photo, if there is one.
   // photo: a square picture in assets/images/stickers/, caption: a short line shown under it.
@@ -36,7 +38,7 @@ const PROFILE = {
 
   // Contact section. Empty values are hidden.
   contactText:
-    "Want to make something together, talk about a role, or just say hi? I'm happiest with a real conversation, so message me.",
+    "I'm looking for an applied AI, solutions or forward deployed engineering role. Available full-time in Tartu, hybrid in Tallinn, or remote from Estonia. Want to talk about a role, make something together, or just say hi? Message me.",
   email: "markus7sulg@gmail.com",
   discord: "https://discord.com/users/216925224027815936",
   linkedin: "https://www.linkedin.com/in/markussulg/",
@@ -48,8 +50,8 @@ const PROFILE = {
 const GROUPS = [
   // theme: the colour of the group's band (peach, mint, sky, lilac, butter, rose)
   // style: "wip" draws its cards as work in progress
-  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
   { id: "data", title: "Data and machine learning", hint: "Models, pipelines and dashboards on real data.", theme: "mint", icon: "chart" },
+  { id: "pro", title: "Professional", hint: "Shipped games and client work.", theme: "sky", icon: "vr" },
   { id: "now", title: "Building now", hint: "Work in progress. These cards fill in as I go.", theme: "butter", icon: "hammer", style: "wip" },
   // Game jams have their own section further down (see the game-jams project).
 ];
@@ -57,7 +59,7 @@ const GROUPS = [
 // ------------------------------------------------------------
 // PROJECTS
 //   group:      one of the GROUPS ids above
-//   status:     "shipped" | "active" | "planned"
+//   status:     "shipped" | "completed" | "active" | "planned"   (completed = finished course or side project)
 //   featured:   true on ONE project puts it in the big spotlight at the top.
 //   cover:      { color, icon } picture on the card when there's no image yet.
 //               colors: peach, mint, sky, lilac, butter, rose, red
@@ -145,7 +147,7 @@ const PROJECTS = [
       ["Combat:", "a complete wave-based combat system."],
       ["Progression:", "introductory story progression and an achievements framework built from scratch."],
       ["Construction:", "integrated and scaled a modular construction framework into the game."],
-      ["Bachelor's thesis:", "my thesis work on the game's automation building, shown in the clip."],
+      ["Bachelor's thesis:", "Designing a Construction System for Blastronaut Players. I built an eight-quest tutorial in Godot and used player feedback to find usability improvements. The clip shows automation building from that work."],
     ],
     media: {
       type: "video",
@@ -163,12 +165,15 @@ const PROJECTS = [
     cover: { color: "mint", icon: "tree" },
     group: "data",
     title: "Tree species in Estonian forests",
-    status: "shipped",
+    status: "completed",
     year: "ML course project",
     oneLiner: "A machine learning model that predicts the main tree species of a forest stand from satellite data.",
     problem: "Predict the main tree species of every Estonian forest stand inventoried since 2022, about 700,000 stands, from satellite images.",
     approach: "A team project for a machine learning course. I made 16 of the 41 commits: I sped up the satellite image downloader, found and fixed a leak between the training and test data, and worked on data preparation, features, model comparison and the maps.",
     result: "79.4% accuracy on 111,000 test stands. XGBoost reached 72.6% on the same stands.",
+    highlights: [
+      ["Kept the hard cases:", "on large stands that are at least 80% one species, the final model scores 94.7%. We kept the small and mixed stands in too, so the overall figure is 79.4%, but it covers real forests and not just the easy ones."],
+    ],
     tags: ["Python", "Machine learning", "Real-world data"],
     links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
     media: {

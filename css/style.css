@@ -11,7 +11,7 @@
   --accent: #c2410c;   /* 5.2:1 with white text, 4.7:1 on the page background */
   --accent-ink: #ffffff;
   --link: #c2410c;
-  --shipped: #1f8a5b;
+  --shipped: #1a7a50;
   --active: #d97706;
   --planned: #9a8f80;
   /* cover and sticker colours: background / ink */
@@ -96,7 +96,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 }
 .hello { font-family: var(--display); font-weight: 700; font-size: 20px; margin: 0 0 10px; color: var(--accent); }
 .hero h1 { font-size: clamp(36px, 5.6vw, 64px); line-height: 1.02; margin: 0 0 12px; font-weight: 800; letter-spacing: -0.035em; }
-.sub { font-size: 18px; color: var(--muted); max-width: 30rem; margin: 0 0 28px; }
+.sub { font-size: 18px; color: var(--muted); max-width: 30rem; margin: 0 0 12px; }
+.looking { font-size: 15px; font-weight: 600; color: var(--text); max-width: 30rem; margin: 0 0 26px; }
+.looking:empty { display: none; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
 .hero-links { display: flex; gap: 18px; font-size: 15px; }
 .hero-links a { color: var(--muted); }
@@ -235,6 +237,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.0
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--muted); }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--s); }
 .status[data-s="shipped"] { --s: var(--shipped); }
+.status[data-s="completed"] { --s: var(--shipped); }
 .status[data-s="active"]  { --s: var(--active); }
 .status[data-s="planned"] { --s: var(--planned); }
 .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--faint); }
@@ -428,7 +431,7 @@ a.media { text-decoration: none; cursor: zoom-in; }
 .group { margin-bottom: 28px; padding: 26px; border-radius: 28px; background: color-mix(in srgb, var(--c) 45%, var(--bg)); }
 .group-head { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; }
 .group-head h3 { font-size: 24px; margin: 0; color: var(--ci); }
-.group-head .hint { margin: 2px 0 0; color: color-mix(in srgb, var(--ci) 75%, var(--bg)); }
+.group-head .hint { margin: 2px 0 0; color: var(--ci); }
 .group-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: var(--c); color: var(--ci); flex: none; transform: rotate(-6deg); }
 .group-count { margin-left: auto; font: 800 40px var(--display); color: color-mix(in srgb, var(--ci) 30%, transparent); }
 .group .card { border-color: color-mix(in srgb, var(--ci) 14%, var(--line)); }

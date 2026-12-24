@@ -71,7 +71,7 @@ Public facts from Markus's CV and what he has said. Don't add claims beyond thes
 - **Client VR training simulator** made at Maru VR. Not on the site until Maru VR approves; don't add it back, not even commented out (data.js is public). Keep it general (no client name,
   project name, screenshots or scenario details) until Maru VR allows more.
 - **Perfoon Games, Blastronaut** (Steam), 06–08/2023: wave combat, story progression,
-  achievements framework, modular construction. Bachelor's thesis work on the automation
+  achievements framework, modular construction. Bachelor's thesis ("Designing a Construction System for Blastronaut Players": an eight-quest tutorial in Godot, improved with player feedback); the clip shows the automation
   building (clip in `assets/video/`).
 - **Kanvas.ai, Art Index**, 10/2022 – 05/2023: Python pipelines and Streamlit dashboards of
   art auction data. Repo: `github.com/kanvas-ai/artindex`.

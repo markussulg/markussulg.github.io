@@ -96,7 +96,11 @@
     });
   }
   keepInView();
-  addEventListener("resize", keepInView);
+  // Re-fit after the layout settles, whenever the window or the photo area changes size.
+  let fitQueued = false;
+  const queueFit = () => { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; keepInView(); }); };
+  addEventListener("resize", queueFit);
+  if (window.ResizeObserver) new ResizeObserver(queueFit).observe(stage);
   document.fonts && document.fonts.ready.then(keepInView);
 
   // ---------- 2. Critters ----------

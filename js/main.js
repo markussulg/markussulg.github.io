@@ -4,8 +4,8 @@
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  const STATUS = { shipped: "Shipped", active: "In progress", planned: "Planned" };
-  const ORDER = { active: 0, shipped: 1, planned: 2 };
+  const STATUS = { shipped: "Shipped", completed: "Completed", active: "In progress", planned: "Planned" };
+  const ORDER = { active: 0, shipped: 1, completed: 1, planned: 2 };
   const PLUS = `<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 
   const status = (s) => `<span class="status" data-s="${esc(s)}">${esc(STATUS[s] || s)}</span>`;
@@ -120,6 +120,7 @@
     $("headline").textContent = PROFILE.headline;
     $("dream").textContent = PROFILE.dream || "";
     $("sub").textContent = PROFILE.sub;
+    $("looking").textContent = PROFILE.looking || "";
     $("photo").src = PROFILE.photo;
     $("cvNav").href = PROFILE.cv;
 
