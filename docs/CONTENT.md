@@ -67,15 +67,16 @@ Public facts from Markus's CV and what he has said. Don't add claims beyond thes
   profiling and bug fixing. Freelance: flying bat AI from scratch.
   - Trailer `KSomvTkmJlU` timestamps: 0:22 critter, 0:42 crab, 1:01 creatures,
     1:10 construction system, 1:20 more creatures, more creatures throughout.
-- **Client VR training simulator** made at Maru VR. Keep it general (no client name,
+- **Client VR training simulator** made at Maru VR. Hidden on the site for now (commented out in `js/data.js`). Keep it general (no client name,
   project name, screenshots or scenario details) until Maru VR allows more.
 - **Perfoon Games, Blastronaut** (Steam), 06–08/2023: wave combat, story progression,
   achievements framework, modular construction. Bachelor's thesis work on the automation
   building (clip in `assets/video/`).
 - **Kanvas.ai, Art Index**, 10/2022 – 05/2023: Python pipelines and Streamlit dashboards of
   art auction data. Repo: `github.com/kanvas-ai/artindex`.
-- **Estonian forest types** (ML course team project): ~700,000 forest stands since 2022;
-  79.4% test accuracy on the full task; baseline task raised from 87% to over 94%.
+- **Tree species in Estonian forests** (ML course team project): predicts a stand's main tree
+  species from satellite data; ~700,000 stands since 2022. 79.4% accuracy on 111,000 test
+  stands (XGBoost: 72.6% on the same stands).
   Repo: `github.com/pashkin243/masinoppe-projekt-p11`.
 - **Folklore Tower Defence** (working title): his current game with an artist, built in
   Godot, developed with AI assistants. Goal: playable build by mid-March 2027, 10 playtesters.

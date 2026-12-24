@@ -40,7 +40,7 @@ Live address (GitHub Pages): `https://markussulg.github.io` (repository `markuss
 | `assets/images/`, `assets/video/`, `assets/docs/` | Published, web-sized files. |
 | `assets/source/` | Full-size originals. **Git-ignored, never published.** |
 | `tools/make_stickers.py` | Rebuilds the edited sticker images from `assets/source/`. |
-| `docs/` | Notes for agents and humans: content, design, assets, decisions, roadmap. |
+| `docs/` | Notes for agents and humans: content, design, assets. |
 
 ## Private files (never commit, never publish)
 
@@ -80,4 +80,4 @@ reload (Ctrl+F5) or the page may show old files.
 - He dislikes: gimmicky "game UI" pages, resume-style walls of text, stress colours
   (the Professional group is blue, not red), claims he can't back up (he doesn't list C++).
 - Wording on the page should sound like him: short, friendly, a little playful.
-- Decisions so far are logged in `docs/DECISIONS.md`. Don't undo one without asking.
+- Don't undo an earlier design decision without asking.

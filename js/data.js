@@ -90,7 +90,7 @@ const PROJECTS = [
       { label: "More creatures", t: 80 },
     ],
     chaptersNote: "More of my creatures turn up throughout.",
-    tags: ["Unreal Engine", "C++", "VR", "Gameplay AI"],
+    tags: ["Unreal Engine", "VR", "Gameplay AI"],
     links: { store: "https://store.steampowered.com/app/1942110/Bootstrap_Island/" },
     media: {
       type: "youtube",
@@ -101,7 +101,7 @@ const PROJECTS = [
         "Video: Bootstrap Island launch trailer © Maru VR, from the official YouTube channel.",
     },
   },
-  {
+  /*{
     // Kept general on purpose until Maru VR confirms what can be shared.
     id: "vr-training",
     cover: { color: "rose", icon: "shield" },
@@ -113,7 +113,7 @@ const PROJECTS = [
     highlights: [["Details coming:", "I'm checking with Maru VR what I can share about this project."]],
     tags: ["VR", "Training simulation", "Unreal Engine"],
     links: {},
-  },
+  },*/
   {
     id: "vr-construction",
     cover: { color: "peach", icon: "hammer" },
@@ -175,13 +175,13 @@ const PROJECTS = [
     id: "forest-types",
     cover: { color: "mint", icon: "tree" },
     group: "data",
-    title: "Estonian forest types: monitoring and prediction",
+    title: "Tree species in Estonian forests",
     status: "shipped",
     year: "ML course project",
-    oneLiner: "A machine learning model that predicts the forest type of Estonian forest stands, trained on real national data.",
+    oneLiner: "A machine learning model that predicts the main tree species of a forest stand from satellite data.",
     problem: "Predict forest types at national scale, using every forest stand recorded since 2022: about 700,000 stands.",
     approach: "A team project for a machine learning course: data preparation, a simpler baseline task, then a model for the full task.",
-    result: "79.4% test accuracy on the full task. On the simpler baseline task we raised accuracy from 87% to over 94%.",
+    result: "79.4% accuracy on 111,000 test stands. XGBoost reached 72.6% on the same stands.",
     tags: ["Python", "Machine learning", "Real-world data"],
     links: { code: "https://github.com/pashkin243/masinoppe-projekt-p11", writeup: "" }, // TODO: write-up with maps and results
     media: {
@@ -244,7 +244,7 @@ const PROJECTS = [
     approach: "Small vertical slices, an AI-assisted workflow I document in a dev log, and early playtests.",
     goal: "A playable build by mid-March 2027, tested by 10 players.",
     tags: ["Game dev", "AI-assisted development"],
-    links: { writeup: "posts/how-i-build-a-game-with-ai.html" },
+    links: {},
   },
   {
     id: "engraving-preview",
